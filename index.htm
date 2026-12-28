@@ -287,9 +287,9 @@
         <span id="hudScore" class="font-arcade text-xs sm:text-base text-yellow-300 mt-0.5">0</span>
       </div>
 
-      <!-- Current Round Emoji Obstacles Progress (8–10 per round) -->
+      <!-- Current Round Word Potions Progress (8–10 per round) -->
       <div class="flex flex-col items-center justify-center border-x border-slate-800 px-2">
-        <span id="hudRoundLabel" class="text-[10px] sm:text-xs text-amber-300 font-bold tracking-wider">第 1 回合 🚧</span>
+        <span id="hudRoundLabel" class="text-[10px] sm:text-xs text-amber-300 font-bold tracking-wider">第 1 回合 🧪</span>
         <div class="w-full max-w-[120px] flex flex-col items-center gap-1 mt-1">
           <span id="hudObstacleText" class="text-xs sm:text-sm font-black text-cyan-300 leading-none">0 / 9</span>
           <div class="w-full h-2 rounded-full bg-slate-800 border border-slate-700 overflow-hidden">
@@ -348,7 +348,7 @@
           <span class="inline-flex sm:hidden items-center gap-1 bg-slate-900/90 border border-slate-700 px-2.5 py-1 rounded-lg text-slate-300">
             👆 滑動畫面或按方向鍵移動
           </span>
-          <span class="hidden md:inline text-slate-400">每回合隨機出現 8–10 個 Emoji 障礙，輕鬆探索並解鎖詞語</span>
+          <span class="hidden md:inline text-slate-400">每回合隨機出現 8–10 顆詞語妙藥 🧪，食到後解鎖詞語並反吃幽靈</span>
         </div>
 
         <button id="btnRestart" class="arcade-btn btn-slate px-3 py-1.5 text-xs">
@@ -371,7 +371,7 @@
       <!-- Top Progress Pill -->
       <div class="w-full flex items-center justify-between text-xs font-bold">
         <span id="modalObstacleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-300">
-          🚧 遇到障礙！突破詞語關卡
+          🧪 吃到詞語妙藥！解鎖反擊神力
         </span>
         <span id="modalWordProgress" class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-cyan-300">
           第 1 / 32 個
@@ -427,7 +427,7 @@
 
       <!-- Continue Game Button -->
       <button id="btnContinueGame" class="arcade-btn btn-emerald w-full py-3.5 text-base sm:text-lg mt-1">
-        <span>突破障礙・繼續冒險</span>
+        <span>發動妙藥・反吃幽靈！</span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
       </button>
       <p class="text-[11px] text-slate-400 -mt-2">按 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-200">H</kbd> 開啟燈泡提示 · 按 <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-200">Space</kbd> 繼續</p>
@@ -465,45 +465,45 @@
       'use strict';
 
       /* =======================================================
-         1. COMPLETE 32-WORD ADVANCED CHINESE VOCABULARY DATASET
+         1. CHINESE VOCABULARY LIST (32 Advanced Written Words)
          ======================================================= */
       const VOCAB_LIST = [
         { word: '倡議', sentence: '環保團體向政府倡議推行社區回收計劃，鼓勵市民減少使用即棄塑膠。' },
         { word: '審慎', sentence: '由於這項基建工程涉及龐大公帑，當局必須審慎評估其長遠效益。' },
         { word: '督促', sentence: '班長經常督促同學按時繳交功課，確保全班的學習進度不會落後。' },
-        { word: '緩解', sentence: '運輸署決定在繁忙時段加密巴士班次，以緩解主要幹道的交通擠塞情況。' },
+        { word: '緩解', sentence: '運輸署決定在繁忙時段加強巴士班次，以緩解主要幹道的交通擠塞情況。' },
         { word: '遵循', sentence: '所有參賽者必須嚴格遵循大會制定的比賽規則，否則將被取消資格。' },
-        { word: '研判', sentence: '天文台根據最新衛星雲圖研判，熱帶氣旋將於明晚最接近本港。' },
+        { word: '研判', sentence: '天文台根據最新氣象雲圖研判，熱帶氣旋將於明晚最接近本港。' },
         { word: '疏導', sentence: '警方在煙花匯演結束後實施封路，有效疏導散場的龐大人潮。' },
-        { word: '表揚', sentence: '校長在早會上公開表揚拾金不昧的同學，讚賞他誠實可靠的高尚情操。' },
-        { word: '隱憂', sentence: '過度單一的經濟結構，對城市的長遠穩定發展構成了潛在的隱憂。' },
-        { word: '要務', sentence: '面對人口老化挑戰，加強基層醫療與安老服務已成為特區政府的施政要務。' },
+        { word: '表揚', sentence: '校長在早會上公開表揚拾金不昧的同學，讚揚他誠實可嘉的高尚情操。' },
+        { word: '隱憂', sentence: '過度依賴單一經濟支柱，對城市的長遠穩定發展構成了潛在的隱憂。' },
+        { word: '要務', sentence: '面對人口老化挑戰，加強基層醫療與安老支援已成為特區政府的施政要務。' },
         { word: '善舉', sentence: '該慈善機構多年來資助基層學童購買電腦，這項善舉贏得社會各界一致讚譽。' },
-        { word: '劣跡', sentence: '那名食肆負責人過去已有多次出售過期食品的劣跡，最終被吊銷牌照。' },
+        { word: '劣跡', sentence: '那名食肆老闆過去已有多次出售過期食品的劣跡，最終被吊銷牌照。' },
         { word: '盛況', sentence: '今屆書展首日便吸引數萬名書迷入場，場內人頭湧湧，再現往日的熱鬧盛況。' },
-        { word: '驟逝', sentence: '這名德高望重的音樂大師日前因病驟逝，噩耗傳出後令全球樂迷深感惋惜。' },
+        { word: '驟逝', sentence: '該名德高望重的音樂大師日前因病驟逝，消息傳出後令全球樂迷深感震驚與惋惜。' },
         { word: '妄斷', sentence: '在尚未查清事情的來龍去脈之前，我們切忌單憑片面之詞便妄斷是非。' },
         { word: '劇增', sentence: '隨著長假期臨近，出入境口岸的旅客人數近日劇增，當局呼籲市民預留充足時間過關。' },
         { word: '重申', sentence: '校方再次重申嚴禁校園欺凌的立場，並承諾為受影響的學生提供全面支援。' },
         { word: '詳述', sentence: '目擊者在警署錄取口供時，向警員詳述了昨日交通意外發生的經過與細節。' },
-        { word: '暗訪', sentence: '執法人員早前喬裝成顧客進行暗訪，成功蒐集到該店鋪違規營業的關鍵證據。' },
-        { word: '連任', sentence: '王教授在過去兩年領導學會表現卓越，在今次換屆選舉中獲得大多數會員支持，順利連任主席。' },
-        { word: '冀看', sentence: '市民普遍冀看新落成的跨區鐵路盡快通車，大幅縮短日常通勤時間。' },
+        { word: '暗訪', sentence: '執法人員早前喬裝成顧客進行暗訪，成功蒐集該商店違規售賣的關鍵證據。' },
+        { word: '連任', sentence: '王教練在過去兩年領導學會表現卓越，在今次換屆選舉中獲得大多數會員支持，順利連任主席。' },
+        { word: '冀看', sentence: '市民普遍冀看新落成的跨區鐵路盡快開通，大幅縮短日常通勤時間。' },
         { word: '涉案', sentence: '警方經過連月調查後採取拘捕行動，共有五名涉案男子被帶回警署協助調查。' },
         { word: '卸責', sentence: '面對工程延誤的質問，承建商不應互相推諉卸責，而應盡快提出切實可行的補救方案。' },
         { word: '受惠', sentence: '政府宣布擴展學生書簿津貼的涵蓋範圍，預計全港將有超過十萬名基層學生受惠。' },
         { word: '耗資', sentence: '這座全新的海濱體育館耗資數十億元興建，落成後將成為舉辦國際賽事的重要場地。' },
         { word: '闢作', sentence: '區議會建議將這塊長期閒置的政府土地闢作社區休憩公園，為街坊提供更多綠化空間。' },
         { word: '削弱', sentence: '若長期忽視基礎科研的投入，將會逐步削弱本港在創新科技領域的國際競爭力。' },
-        { word: '收窄', sentence: '受惠於零售市道穩步復甦，該集團下半年的虧損幅度已較去年同期明顯收窄。' },
-        { word: '截獲', sentence: '海關人員昨日在機場貨運站檢查包裹時，成功截獲一批未經申報的受管制動物製品。' },
-        { word: '闡明', sentence: '發言人在記者會上列舉了多項客觀數據，向公眾清楚闡明了推行新政策的原因與目標。' },
-        { word: '深謀遠慮', sentence: '管理層決策十分具眼光與深謀遠慮，早已為未來的科技變革預留資源。' },
-        { word: '循序漸進', sentence: '學習語言沒有捷徑，關鍵在於採取循序漸進的方法，先掌握基礎詞彙，再逐步提升寫作技巧。' }
+        { word: '收窄', sentence: '受惠於零售市道逐步復甦，該集團下半年的虧損幅度已較去年同期明顯收窄。' },
+        { word: '截獲', sentence: '海關人員昨日在機場貨運站檢查包裹時，成功截獲一批未經申報的受管制瀕危動植物製品。' },
+        { word: '闡明', sentence: '發言人在記者會上引用了多項客觀數據，向公眾清晰闡明了推行新政策的原因與目標。' },
+        { word: '深謀遠慮', sentence: '管理層的決定十分具前瞻性與深謀遠慮，早已為未來的科技轉型預留充足資源。' },
+        { word: '循序漸進', sentence: '學習語文沒有捷徑，關鍵在於採取循序漸進的方法，先鞏固基礎詞彙，再逐步提升寫作技巧。' }
       ];
 
       /* =======================================================
-         2. RETRO ARCADE WEB AUDIO SYNTHESIZER (No external URLs)
+         2. RETRO WEB AUDIO SYNTHESIZER (Zero External Audio URLs)
          ======================================================= */
       class ArcadeAudio {
         constructor() {
@@ -628,16 +628,16 @@
       }
 
       /* =======================================================
-         4. CLASSIC 19x19 MAZE BLUEPRINT (164 Candies, Zero Dead Ends)
+         4. CLASSIC 19x19 MAZE BLUEPRINT (Zero Dead Ends)
             1 = Neon Wall
             0 = Candy (Normal Pellet)
-            3 = Power Candy (Turns ghosts blue & edible)
             2 = Empty Walkable Tile
             4 = Ghost House Door
+            (Original corner power pellets removed; Word Potions grant ghost-eating power!)
          ======================================================= */
       const MAZE_TEMPLATE = [
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [1,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,1],
+        [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],
         [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
         [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
         [1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,0,1],
@@ -651,7 +651,7 @@
         [1,1,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,1],
         [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1],
         [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,0,1],
-        [1,3,0,1,0,0,0,0,0,2,0,0,0,0,0,1,0,3,1],
+        [1,0,0,1,0,0,0,0,0,2,0,0,0,0,0,1,0,0,1],
         [1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1],
         [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
@@ -670,386 +670,294 @@
       // Subtle pastel candy colors for visual delight on the maze
       const CANDY_COLORS = ['#fde047', '#f472b6', '#38bdf8', '#fb923c', '#a78bfa', '#4ade80'];
 
-      // 34 Distinct Emoji Obstacles placed across the maze (1 per Chinese word)
-      const OBSTACLE_EMOJIS = [
-        '🚧', '🪨', '🔥', '🌵', '🧊', '🕸️', '⚡', '🌋', '🧱', '🪵',
-        '💣', '🍄', '🦀', '🦂', '🦖', '🐉', '🗿', '⛈️', '🌊', '❄️',
-        '🌪️', '🎃', '👾', '🛸', '🔒', '🛑', '☄️', '🧨', '⚓', '🦈',
-        '🐙', '🧲', '🦠', '🪲'
-      ];
+      // Magic Potion icon for Word Power Pills placed across the maze
+      const OBSTACLE_EMOJIS = ['🧪'];
 
       /* =======================================================
-         5. DOM ELEMENT REFERENCES
+         5. DOM ELEMENT REFERENCES (Initialized Safely on Boot)
          ======================================================= */
-      const canvas = document.getElementById('gameCanvas');
-      const ctx = canvas.getContext('2d');
-      const canvasWrapper = document.getElementById('canvasWrapper');
-      const overlayScreen = document.getElementById('overlayScreen');
-      const overlayContent = document.getElementById('overlayContent');
+      let canvas = null;
+      let ctx = null;
+      let canvasWrapper = null;
+      let overlayScreen = null;
+      let overlayContent = null;
 
-      const hudScore = document.getElementById('hudScore');
-      const hudRoundLabel = document.getElementById('hudRoundLabel');
-      const hudObstacleText = document.getElementById('hudObstacleText');
-      const hudObstacleBar = document.getElementById('hudObstacleBar');
-      const hudLives = document.getElementById('hudLives');
-      const badgeWordCount = document.getElementById('badgeWordCount');
+      let hudScore = null;
+      let hudRoundLabel = null;
+      let hudObstacleText = null;
+      let hudObstacleBar = null;
+      let hudLives = null;
+      let badgeWordCount = null;
 
-      const btnWordBank = document.getElementById('btnWordBank');
-      const btnSound = document.getElementById('btnSound');
-      const iconSoundOn = document.getElementById('iconSoundOn');
-      const iconSoundOff = document.getElementById('iconSoundOff');
-      const btnPause = document.getElementById('btnPause');
-      const iconPause = document.getElementById('iconPause');
-      const iconPlay = document.getElementById('iconPlay');
-      const btnRestart = document.getElementById('btnRestart');
+      let wordModal = null;
+      let modalObstacleBadge = null;
+      let modalWordProgress = null;
+      let modalWordText = null;
+      let btnSpeakWord = null;
+      let btnHintBulb = null;
+      let bulbBtnLabel = null;
+      let modalHintBox = null;
+      let modalHintText = null;
+      let btnSpeakSentence = null;
+      let btnContinueGame = null;
 
-      // Word Pop-up Modal elements
-      const wordModal = document.getElementById('wordModal');
-      const modalObstacleBadge = document.getElementById('modalObstacleBadge');
-      const modalWordProgress = document.getElementById('modalWordProgress');
-      const modalWordText = document.getElementById('modalWordText');
-      const btnHintBulb = document.getElementById('btnHintBulb');
-      const bulbBtnLabel = document.getElementById('bulbBtnLabel');
-      const modalHintBox = document.getElementById('modalHintBox');
-      const modalHintText = document.getElementById('modalHintText');
-      const btnContinueGame = document.getElementById('btnContinueGame');
-      const btnSpeakWord = document.getElementById('btnSpeakWord');
-      const btnSpeakSentence = document.getElementById('btnSpeakSentence');
+      let wordBankModal = null;
+      let wordBankSubtitle = null;
+      let wordBankList = null;
+      let btnWordBank = null;
+      let btnCloseWordBank = null;
 
-      // Word Bank Modal elements
-      const wordBankModal = document.getElementById('wordBankModal');
-      const wordBankSubtitle = document.getElementById('wordBankSubtitle');
-      const wordBankList = document.getElementById('wordBankList');
-      const btnCloseWordBank = document.getElementById('btnCloseWordBank');
+      let btnSound = null;
+      let iconSoundOn = null;
+      let iconSoundOff = null;
+      let btnPause = null;
+      let iconPause = null;
+      let iconPlay = null;
+      let btnRestart = null;
+
+      function bindDOMElements() {
+        canvas = document.getElementById('gameCanvas');
+        ctx = canvas ? canvas.getContext('2d') : null;
+        canvasWrapper = document.getElementById('canvasWrapper');
+        overlayScreen = document.getElementById('overlayScreen');
+        overlayContent = document.getElementById('overlayContent');
+
+        hudScore = document.getElementById('hudScore');
+        hudRoundLabel = document.getElementById('hudRoundLabel');
+        hudObstacleText = document.getElementById('hudObstacleText');
+        hudObstacleBar = document.getElementById('hudObstacleBar');
+        hudLives = document.getElementById('hudLives');
+        badgeWordCount = document.getElementById('badgeWordCount');
+
+        wordModal = document.getElementById('wordModal');
+        modalObstacleBadge = document.getElementById('modalObstacleBadge');
+        modalWordProgress = document.getElementById('modalWordProgress');
+        modalWordText = document.getElementById('modalWordText');
+        btnSpeakWord = document.getElementById('btnSpeakWord');
+        btnHintBulb = document.getElementById('btnHintBulb');
+        bulbBtnLabel = document.getElementById('bulbBtnLabel');
+        modalHintBox = document.getElementById('modalHintBox');
+        modalHintText = document.getElementById('modalHintText');
+        btnSpeakSentence = document.getElementById('btnSpeakSentence');
+        btnContinueGame = document.getElementById('btnContinueGame');
+
+        wordBankModal = document.getElementById('wordBankModal');
+        wordBankSubtitle = document.getElementById('wordBankSubtitle');
+        wordBankList = document.getElementById('wordBankList');
+        btnWordBank = document.getElementById('btnWordBank');
+        btnCloseWordBank = document.getElementById('btnCloseWordBank');
+
+        btnSound = document.getElementById('btnSound');
+        iconSoundOn = document.getElementById('iconSoundOn');
+        iconSoundOff = document.getElementById('iconSoundOff');
+        btnPause = document.getElementById('btnPause');
+        iconPause = document.getElementById('iconPause');
+        iconPlay = document.getElementById('iconPlay');
+        btnRestart = document.getElementById('btnRestart');
+      }
 
       /* =======================================================
-         6. GAME STATE MANAGEMENT
+         6. GAME STATE & CONFIGURATION
          ======================================================= */
-      const state = {
-        mode: 'start', // 'start' | 'playing' | 'paused' | 'word_popup' | 'round_clear' | 'dying' | 'gameover' | 'victory'
-        prevModeBeforeBank: null,
-        shuffleOrder: true,
-
-        grid: [],
-        candiesRemaining: 0,
-        score: 0,
-        lives: 3,
-        level: 1,
-
-        // Round pacing: 8–10 random words per round for spacious maze navigation
-        round: 1,
-        roundTargetCount: 9,
-        roundClearedCount: 0,
-
-        // Vocabulary progression
-        wordDeck: [],          // Ordered or shuffled list of all 24 indices
-        unlockedIndices: [],   // Indices unlocked so far
-        activeWordObj: null,   // Currently shown word object
-        modalOpenedAt: 0,      // Prevent accidental instant Spacebar skip
-
-        // Active round's Emoji Obstacles on the maze
-        obstacles: [],         // [{ col, row, emoji, cleared }]
-        pendingObstacle: null, // Obstacle currently triggering the word modal
-        hasMoved: false,       // Wait for player's first steering input
-
-        // Timers & animations
-        time: 0,
-        frightenedTimer: 0,
-        ghostCombo: 0,
-        graceTimer: 0,         // Brief safety shield after closing word modal or respawning
-        deathTimer: 0,
-        victoryShown: false,
-
-        // Visual FX particles & floating score texts
-        particles: [],
-        floatingTexts: [],
-
-        // Entities
-        pacman: null,
-        ghosts: []
-      };
-
       let tileSize = 28;
       let lastFrameTime = 0;
 
+      const state = {
+        mode: 'start',          // start | playing | paused | word_popup | dying | round_clear | victory | gameover
+        score: 0,
+        lives: 3,
+        round: 1,
+        roundTargetCount: 8,
+        roundClearedCount: 0,
+        wordOrderMode: 'random', // 'random' | 'sequential'
+        wordDeck: [],
+        unlockedIndices: [],
+        activeWordObj: null,
+        pendingObstacle: null,
+        victoryShown: false,
+        modalOpenedAt: 0,
+        grid: [],
+        candyColors: [],
+        obstacles: [],
+        pacman: null,
+        ghosts: [],
+        frightenedTimer: 0,
+        ghostCombo: 0,
+        graceTimer: 0,
+        deathTimer: 0,
+        hasMoved: false,
+        time: 0,
+        particles: [],
+        floatingTexts: [],
+        wasPlayingBeforeBank: false
+      };
+
       /* =======================================================
-         7. INITIALIZATION & RESET HELPERS
+         7. MAZE, WORD POTIONS & ENTITY INITIALIZATION
          ======================================================= */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
       function buildWordDeck() {
         const indices = VOCAB_LIST.map((_, i) => i);
-        if (state.shuffleOrder) {
-          for (let i = indices.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [indices[i], indices[j]] = [indices[j], indices[i]];
-          }
-        }
-        return indices;
+        state.wordDeck = state.wordOrderMode === 'random' ? shuffleArray(indices) : indices;
+      }
+
+      function computeRoundWordCount(remainingWords) {
+        if (remainingWords <= 10) return Math.max(1, remainingWords);
+        if (remainingWords <= 18) return Math.ceil(remainingWords / 2);
+        // Randomly place 8–10 word potions per round so players enjoy navigating first
+        return 8 + Math.floor(Math.random() * 3);
       }
 
       function cloneMaze() {
-        let count = 0;
-        const g = MAZE_TEMPLATE.map(row =>
-          row.map(cell => {
-            if (cell === 0 || cell === 3) count++;
-            return cell;
-          })
+        state.grid = MAZE_TEMPLATE.map(row => row.slice());
+        state.candyColors = MAZE_TEMPLATE.map((row, r) =>
+          row.map((_, c) => CANDY_COLORS[(r * 7 + c * 3) % CANDY_COLORS.length])
         );
-        state.grid = g;
-        state.candiesRemaining = count;
       }
 
-      function computeRoundWordCount(remaining) {
-        // Choose 8–10 words per round while preventing tiny leftover rounds
-        if (remaining <= 10) return remaining;
-        if (remaining <= 18) return Math.ceil(remaining / 2);
-        const minAllowed = 8;
-        const maxAllowed = Math.min(10, remaining - 16);
-        if (maxAllowed <= minAllowed) return minAllowed;
-        return minAllowed + Math.floor(Math.random() * (maxAllowed - minAllowed + 1));
-      }
-
-      function generateObstacles(targetCount = 9) {
-        // Gather safe corridor tiles far enough from spawn so the student can navigate freely first
+      function generateObstacles(count) {
+        state.obstacles = [];
+        const spawnCol = 9;
+        const spawnRow = 15;
         const candidates = [];
-        for (let r = 0; r < GRID_SIZE; r++) {
-          for (let c = 0; c < GRID_SIZE; c++) {
+
+        for (let r = 1; r < GRID_SIZE - 1; r++) {
+          for (let c = 1; c < GRID_SIZE - 1; c++) {
             if (state.grid[r][c] !== 0) continue;
-            // Exclude ghost house interior & perimeter gate
+            // Exclude ghost house interior & doorway area
             if (r >= 7 && r <= 11 && c >= 6 && c <= 12) continue;
-            // Keep a generous breathing zone around Pac-Man's starting spot (9, 15)
-            const distFromSpawn = Math.abs(c - 9) + Math.abs(r - 15);
+            // Keep initial breathing room around Pac-Man's starting tile
+            const distFromSpawn = Math.abs(c - spawnCol) + Math.abs(r - spawnRow);
             if (distFromSpawn < 5) continue;
-            // Exclude outer tunnel entrances
-            if (r === 9 && (c <= 1 || c >= GRID_SIZE - 2)) continue;
             candidates.push({ col: c, row: r });
           }
         }
 
-        // Fisher-Yates shuffle candidates
-        for (let i = candidates.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-        }
-
-        // Pick 8–10 widely spaced positions across the maze so obstacles feel evenly spread out
+        const shuffled = shuffleArray(candidates);
         const chosen = [];
-        const desiredCount = Math.min(targetCount, candidates.length);
-        const minDistances = [6, 5, 4, 3, 2, 1];
 
+        // Spread word potions comfortably across the maze
+        const minDistances = [6, 5, 4, 3, 2, 1];
         for (const minDist of minDistances) {
-          for (const tile of candidates) {
-            if (chosen.length >= desiredCount) break;
-            if (chosen.some(p => p.col === tile.col && p.row === tile.row)) continue;
-            const farEnough = chosen.every(p => (Math.abs(p.col - tile.col) + Math.abs(p.row - tile.row)) >= minDist);
+          if (chosen.length >= count) break;
+          for (const tile of shuffled) {
+            if (chosen.length >= count) break;
+            if (chosen.some(o => o.col === tile.col && o.row === tile.row)) continue;
+            const farEnough = chosen.every(
+              o => Math.abs(o.col - tile.col) + Math.abs(o.row - tile.row) >= minDist
+            );
             if (farEnough) {
               chosen.push(tile);
             }
           }
-          if (chosen.length >= desiredCount) break;
         }
 
-        // Shuffle emojis for fresh variety each round
-        const emojis = [...OBSTACLE_EMOJIS];
-        for (let i = emojis.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [emojis[i], emojis[j]] = [emojis[j], emojis[i]];
-        }
-
-        state.obstacles = chosen.map((tile, idx) => {
-          // Clear candy beneath the obstacle so obstacle stands out cleanly
-          if (state.grid[tile.row][tile.col] === 0) {
-            state.grid[tile.row][tile.col] = 2;
-            state.candiesRemaining--;
-          }
-          return {
+        chosen.forEach((tile, idx) => {
+          // Replace the candy underneath with empty floor so the glowing Word Potion stands out
+          state.grid[tile.row][tile.col] = 2;
+          state.obstacles.push({
             col: tile.col,
             row: tile.row,
-            emoji: emojis[idx % emojis.length],
+            emoji: OBSTACLE_EMOJIS[idx % OBSTACLE_EMOJIS.length],
             cleared: false
-          };
+          });
         });
       }
 
-      function refillCandies() {
-        // Keep the maze lively if all regular candies are eaten before all 26 obstacles are cleared
-        const activeObstacleKeys = new Set(
-          state.obstacles.filter(o => !o.cleared).map(o => `${o.col},${o.row}`)
-        );
-        let added = 0;
-        for (let r = 0; r < GRID_SIZE; r++) {
-          for (let c = 0; c < GRID_SIZE; c++) {
-            const tpl = MAZE_TEMPLATE[r][c];
-            if ((tpl === 0 || tpl === 3) && state.grid[r][c] === 2) {
-              if (activeObstacleKeys.has(`${c},${r}`)) continue;
-              if (state.pacman && Math.round(state.pacman.x) === c && Math.round(state.pacman.y) === r) continue;
-              state.grid[r][c] = tpl;
-              added++;
-            }
-          }
-        }
-        state.candiesRemaining = added;
-        if (added > 0) {
-          state.floatingTexts.push({
-            x: 9.5,
-            y: 9.5,
-            text: '糖果補給!',
-            color: '#fde047',
-            life: 1.5
-          });
-        }
-      }
-
-      function resetEntities(fullReset = false) {
+      function resetEntities(fullReset) {
         state.pacman = {
           x: 9,
           y: 15,
           dir: DIRS.none,
           nextDir: DIRS.none,
-          facing: DIRS.right,
-          speed: 5.3, // tiles per second
+          facing: DIRS.left,
+          speed: 4.8,
           mouthPhase: 0
         };
-        state.hasMoved = false;
+
+        const baseGhostSpeed = Math.min(3.45, 2.7 + (state.round - 1) * 0.16);
 
         state.ghosts = [
           {
-            id: 'blinky',
             name: 'Blinky',
             color: '#ef4444',
-            x: 9,
-            y: 7,
+            x: 9, y: 7, homeX: 9, homeY: 9,
+            scatterX: 17, scatterY: 1,
             dir: DIRS.left,
-            speed: 3.85,
-            inHouse: false,
-            releaseTimer: 0,
-            frightened: false,
-            eaten: false
+            lastDecX: -99, lastDecY: -99,
+            speed: baseGhostSpeed + 0.12,
+            frightened: false, eaten: false, inHouse: false, releaseTimer: 0
           },
           {
-            id: 'pinky',
             name: 'Pinky',
             color: '#f472b6',
-            x: 9,
-            y: 9,
+            x: 9, y: 9, homeX: 9, homeY: 9,
+            scatterX: 1, scatterY: 1,
             dir: DIRS.up,
-            speed: 3.7,
-            inHouse: true,
-            releaseTimer: fullReset ? 2.8 : 2.0,
-            frightened: false,
-            eaten: false
+            lastDecX: -99, lastDecY: -99,
+            speed: baseGhostSpeed,
+            frightened: false, eaten: false, inHouse: true, releaseTimer: 1.2
           },
           {
-            id: 'inky',
             name: 'Inky',
             color: '#22d3ee',
-            x: 8,
-            y: 9,
-            dir: DIRS.right,
-            speed: 3.6,
-            inHouse: true,
-            releaseTimer: fullReset ? 6.0 : 4.2,
-            frightened: false,
-            eaten: false
+            x: 8, y: 9, homeX: 8, homeY: 9,
+            scatterX: 17, scatterY: 17,
+            dir: DIRS.up,
+            lastDecX: -99, lastDecY: -99,
+            speed: baseGhostSpeed - 0.08,
+            frightened: false, eaten: false, inHouse: true, releaseTimer: 3.0
           },
           {
-            id: 'clyde',
             name: 'Clyde',
             color: '#fb923c',
-            x: 10,
-            y: 9,
-            dir: DIRS.left,
-            speed: 3.5,
-            inHouse: true,
-            releaseTimer: fullReset ? 9.0 : 6.8,
-            frightened: false,
-            eaten: false
+            x: 10, y: 9, homeX: 10, homeY: 9,
+            scatterX: 1, scatterY: 17,
+            dir: DIRS.up,
+            lastDecX: -99, lastDecY: -99,
+            speed: baseGhostSpeed - 0.15,
+            frightened: false, eaten: false, inHouse: true, releaseTimer: 5.0
           }
         ];
 
         state.frightenedTimer = 0;
         state.ghostCombo = 0;
-        state.graceTimer = 1.6;
-      }
-
-      function startNewGame() {
-        state.score = 0;
-        state.lives = 3;
-        state.level = 1;
-        state.round = 1;
-        state.wordDeck = buildWordDeck();
-        state.unlockedIndices = [];
-        state.activeWordObj = null;
-        state.pendingObstacle = null;
-        state.victoryShown = false;
-        state.particles = [];
-        state.floatingTexts = [];
-
-        state.roundTargetCount = computeRoundWordCount(state.wordDeck.length);
-        state.roundClearedCount = 0;
-
-        cloneMaze();
-        generateObstacles(state.roundTargetCount);
-        resetEntities(true);
-
-        hideOverlay();
-        closeWordModalSilent();
-        state.mode = 'playing';
-        updateHUD();
-        updatePauseButtonUI();
-      }
-
-      function startNextRound() {
-        const remaining = state.wordDeck.length - state.unlockedIndices.length;
-        if (remaining <= 0) {
-          startNewGame();
-          return;
-        }
-
-        state.round++;
-        state.level++;
-        state.roundTargetCount = computeRoundWordCount(remaining);
-        state.roundClearedCount = 0;
-        state.pendingObstacle = null;
-        state.particles = [];
-        state.floatingTexts = [];
-
-        cloneMaze();
-        generateObstacles(state.roundTargetCount);
-        resetEntities(true);
-
-        hideOverlay();
-        closeWordModalSilent();
-        state.mode = 'playing';
-        updateHUD();
-        updatePauseButtonUI();
+        state.graceTimer = fullReset ? 1.0 : 1.5;
+        state.hasMoved = false;
       }
 
       /* =======================================================
-         8. HUD & OVERLAY UI RENDERERS
+         8. HUD, OVERLAY SCREENS & ROUND FLOW
          ======================================================= */
       function updateHUD() {
         hudScore.textContent = state.score.toLocaleString();
-        const unlockedCount = state.unlockedIndices.length;
-        const totalWords = VOCAB_LIST.length;
-        badgeWordCount.textContent = `${unlockedCount}/${totalWords}`;
+        badgeWordCount.textContent = `${state.unlockedIndices.length}/${VOCAB_LIST.length}`;
 
-        // Update Current Round Obstacle Progress Bar
-        hudRoundLabel.textContent = `第 ${state.round} 回合 🚧`;
         const target = Math.max(1, state.roundTargetCount);
-        const pct = Math.min(100, Math.round((state.roundClearedCount / target) * 100));
-        hudObstacleText.textContent = unlockedCount >= totalWords
-          ? '★ 全部通關 ★'
-          : `${state.roundClearedCount} / ${target}`;
-        hudObstacleBar.style.width = `${pct}%`;
+        const cleared = Math.min(state.roundClearedCount, target);
+        hudRoundLabel.textContent = `第 ${state.round} 回合 🧪`;
+        hudObstacleText.textContent = `${cleared} / ${target}`;
+        hudObstacleBar.style.width = `${Math.round((cleared / target) * 100)}%`;
 
-        // Update Lives Icons
+        // Render mini Pac-Man life icons
         hudLives.innerHTML = '';
-        for (let i = 0; i < state.lives; i++) {
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('class', 'w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_0_5px_rgba(250,204,21,0.7)]');
-          svg.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c3.7 0 6.93-2.01 8.66-5L12 12l8.66-5C18.93 4.01 15.7 2 12 2z" fill="#facc15"/>';
-          hudLives.appendChild(svg);
+        for (let i = 0; i < Math.max(0, state.lives); i++) {
+          const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          icon.setAttribute('viewBox', '0 0 24 24');
+          icon.setAttribute('class', 'w-4 h-4 sm:w-5 sm:h-5 drop-shadow-[0_0_5px_rgba(250,204,21,0.75)]');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c3.75 0 7.02-2.06 8.72-5.11L12 12l8.72-4.89C19.02 4.06 15.75 2 12 2z');
+          path.setAttribute('fill', '#facc15');
+          icon.appendChild(path);
+          hudLives.appendChild(icon);
         }
       }
 
@@ -1059,54 +967,53 @@
         iconPlay.classList.toggle('hidden', !isPaused);
       }
 
-      function showOverlay(html) {
-        overlayContent.innerHTML = html;
-        overlayScreen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      function hideOverlay() {
+        overlayScreen.classList.add('hidden');
       }
 
-      function hideOverlay() {
-        overlayScreen.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+      function showOverlay(html) {
+        overlayContent.innerHTML = html;
+        overlayScreen.classList.remove('hidden');
       }
 
       function showStartOverlay() {
         state.mode = 'start';
-        const total = VOCAB_LIST.length;
+        updatePauseButtonUI();
+        const isRand = state.wordOrderMode === 'random';
         showOverlay(`
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/40 text-cyan-300 text-xs font-bold">
-            🕹️ 街機中文詞語挑戰
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 text-xs font-bold">
+            🧪 全部 ${VOCAB_LIST.length} 個進階書面語詞語
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-yellow-300 drop-shadow-[0_0_12px_rgba(250,204,21,0.6)]">
-            詞語食鬼大冒險
+          <h2 class="text-2xl sm:text-3xl font-black text-white leading-snug">
+            食到詞語妙藥<br/><span class="text-yellow-300">解鎖詞語・反吃幽靈！</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            親自操控食鬼在迷宮穿梭、吃糖果並避開幽靈！<br/>
-            每回合只會隨機出現 <strong class="text-yellow-300">8–10 個 Emoji 障礙 🚧🔥🌵</strong>，<br/>
-            讓你享受探索樂趣；撞到障礙會彈出詞語，點 <strong class="text-amber-300">💡 燈泡</strong> 可看例句。<br/>
-            分回合輕鬆收集全部 <strong class="text-cyan-300">${total} 個詞語</strong>！
+            每回合迷宮會隨機出現 <span class="text-amber-300 font-bold">8–10 顆發光詞語妙藥 🧪</span>。<br/>
+            操控食鬼吃到妙藥即可學習詞語與 💡 例句，並立即發動神力反追反吃幽靈！
           </p>
-
-          <!-- Word Order Toggle -->
-          <div class="flex items-center justify-center gap-2 bg-slate-900/90 border border-slate-700 rounded-xl p-1.5 text-xs">
-            <span class="text-slate-400 px-1.5 font-semibold">出題順序：</span>
-            <button id="toggleShuffle" class="px-3 py-1 rounded-lg font-bold transition ${state.shuffleOrder ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">隨機</button>
-            <button id="toggleSequential" class="px-3 py-1 rounded-lg font-bold transition ${!state.shuffleOrder ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">順序</button>
+          <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-700 p-1.5 rounded-xl text-xs">
+            <button id="btnModeRandom" class="px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${isRand ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+              🔀 隨機出詞
+            </button>
+            <button id="btnModeSeq" class="px-3 py-1.5 rounded-lg font-bold transition cursor-pointer ${!isRand ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+              📋 順序出詞
+            </button>
           </div>
-
-          <button id="btnStartPlay" class="arcade-btn btn-yellow px-8 py-3.5 text-base sm:text-lg w-full max-w-[240px]">
-            <span>開始遊戲</span>
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <button id="btnOverlayStart" class="arcade-btn btn-yellow w-full py-3.5 text-base sm:text-lg mt-1">
+            <span>開始大冒險</span>
+            <span>▶</span>
           </button>
         `);
 
-        document.getElementById('toggleShuffle').addEventListener('click', () => {
-          state.shuffleOrder = true;
+        document.getElementById('btnModeRandom').addEventListener('click', () => {
+          state.wordOrderMode = 'random';
           showStartOverlay();
         });
-        document.getElementById('toggleSequential').addEventListener('click', () => {
-          state.shuffleOrder = false;
+        document.getElementById('btnModeSeq').addEventListener('click', () => {
+          state.wordOrderMode = 'sequential';
           showStartOverlay();
         });
-        document.getElementById('btnStartPlay').addEventListener('click', () => {
+        document.getElementById('btnOverlayStart').addEventListener('click', () => {
           audio.ensureContext();
           startNewGame();
         });
@@ -1114,14 +1021,20 @@
 
       function showPauseOverlay() {
         showOverlay(`
-          <div class="text-4xl mb-1">⏸️</div>
+          <div class="text-4xl">⏸️</div>
           <h2 class="text-2xl font-black text-yellow-300">遊戲已暫停</h2>
-          <p class="text-sm text-slate-300">第 ${state.round} 回合：${state.roundClearedCount} / ${state.roundTargetCount} · 總收集 ${state.unlockedIndices.length} / ${VOCAB_LIST.length}</p>
-          <button id="btnResumeOverlay" class="arcade-btn btn-emerald px-8 py-3 text-base w-full max-w-[220px]">
-            繼續遊戲 ▶
-          </button>
+          <p class="text-xs sm:text-sm text-slate-300">已收集 ${state.unlockedIndices.length} / ${VOCAB_LIST.length} 個詞語</p>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button id="btnOverlayResume" class="arcade-btn btn-emerald w-full py-3 text-base">繼續冒險 ▶</button>
+            <button id="btnOverlayRestart" class="arcade-btn btn-slate w-full py-2.5 text-sm">重新開始</button>
+          </div>
         `);
-        document.getElementById('btnResumeOverlay').addEventListener('click', togglePause);
+
+        document.getElementById('btnOverlayResume').addEventListener('click', togglePause);
+        document.getElementById('btnOverlayRestart').addEventListener('click', () => {
+          audio.ensureContext();
+          startNewGame();
+        });
       }
 
       function showRoundClearOverlay() {
@@ -1129,171 +1042,552 @@
         state.score += 300;
         updateHUD();
         audio.playVictory();
-
         const remaining = VOCAB_LIST.length - state.unlockedIndices.length;
+
         showOverlay(`
-          <div class="text-5xl animate-bounce">🎉</div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-            ROUND ${state.round} CLEAR · +300 分
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-yellow-300 drop-shadow-[0_0_12px_rgba(250,204,21,0.7)]">
-            第 ${state.round} 回合完成！
-          </h2>
+          <div class="text-4xl">🎉</div>
+          <h2 class="text-2xl font-black text-emerald-300">第 ${state.round} 回合完成！</h2>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            本回合已成功突破 <strong class="text-yellow-300">${state.roundTargetCount} 個障礙</strong>！<br/>
-            累計已解鎖 <strong class="text-cyan-300">${state.unlockedIndices.length} / ${VOCAB_LIST.length}</strong> 個詞語（尚餘 ${remaining} 個）
+            回合獎勵 <span class="text-yellow-300 font-bold">+300 分</span>！<br/>
+            已解鎖 <span class="text-cyan-300 font-bold">${state.unlockedIndices.length} / ${VOCAB_LIST.length}</span> 個詞語，尚餘 ${remaining} 個。
           </p>
-          <div class="flex flex-col gap-2.5 w-full max-w-[260px]">
-            <button id="btnNextRound" class="arcade-btn btn-yellow w-full py-3 text-base">
-              <span>進入第 ${state.round + 1} 回合</span>
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
-            <button id="btnRoundBank" class="arcade-btn btn-blue w-full py-2.5 text-sm">📖 溫習已收集詞語</button>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button id="btnNextRound" class="arcade-btn btn-yellow w-full py-3.5 text-base">進入第 ${state.round + 1} 回合 ▶</button>
+            <button id="btnRoundWordBank" class="arcade-btn btn-blue w-full py-2.5 text-sm">📖 先打開詞庫溫習</button>
           </div>
         `);
 
-        document.getElementById('btnNextRound').addEventListener('click', () => {
-          audio.ensureContext();
-          startNextRound();
-        });
-        document.getElementById('btnRoundBank').addEventListener('click', openWordBank);
-      }
-
-      function showGameOverOverlay() {
-        state.mode = 'gameover';
-        showOverlay(`
-          <div class="text-4xl">👻</div>
-          <h2 class="font-arcade text-xl sm:text-2xl text-red-400 drop-shadow-[0_0_12px_rgba(248,113,113,0.7)]">
-            GAME OVER
-          </h2>
-          <div class="w-full bg-slate-900/90 border border-slate-700 rounded-2xl p-3.5 flex justify-around text-center">
-            <div>
-              <div class="text-[11px] text-slate-400">最終分數</div>
-              <div class="font-arcade text-sm sm:text-base text-yellow-300 mt-1">${state.score}</div>
-            </div>
-            <div class="border-l border-slate-700"></div>
-            <div>
-              <div class="text-[11px] text-slate-400">已收集詞語</div>
-              <div class="font-bold text-base sm:text-lg text-cyan-300 mt-0.5">${state.unlockedIndices.length} / ${VOCAB_LIST.length}</div>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5 w-full">
-            <button id="btnOverBank" class="arcade-btn btn-blue flex-1 py-2.5 text-sm">📖 溫習詞庫</button>
-            <button id="btnOverRetry" class="arcade-btn btn-yellow flex-1 py-2.5 text-sm">🔄 再玩一次</button>
-          </div>
-        `);
-        document.getElementById('btnOverBank').addEventListener('click', openWordBank);
-        document.getElementById('btnOverRetry').addEventListener('click', startNewGame);
+        document.getElementById('btnNextRound').addEventListener('click', startNextRound);
+        document.getElementById('btnRoundWordBank').addEventListener('click', openWordBank);
       }
 
       function showVictoryOverlay() {
         state.mode = 'victory';
         state.victoryShown = true;
+        state.score += 500;
+        updateHUD();
         audio.playVictory();
-        const total = VOCAB_LIST.length;
+
         showOverlay(`
-          <div class="text-5xl animate-bounce">🏆</div>
-          <h2 class="text-2xl sm:text-3xl font-black text-yellow-300 drop-shadow-[0_0_14px_rgba(250,204,21,0.8)]">
-            恭喜全數收集！
-          </h2>
-          <p class="text-sm text-emerald-200 leading-relaxed">
-            你已成功解鎖全部 <strong class="text-yellow-300">${total} 個中文詞語</strong>！<br/>
-            目前得分：<span class="font-arcade text-yellow-300 text-xs">${state.score}</span>
+          <div class="text-5xl">🏆</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-yellow-300">全部詞語通關！</h2>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            太厲害了！你已成功收集全部 <span class="text-emerald-300 font-bold">${VOCAB_LIST.length} 個</span> 進階書面語詞語！<br/>
+            最終分數：<span class="font-arcade text-yellow-300 text-sm">${state.score.toLocaleString()}</span>
           </p>
-          <div class="flex flex-col gap-2.5 w-full max-w-[260px]">
-            <button id="btnVicBank" class="arcade-btn btn-blue w-full py-3 text-sm">📖 瀏覽全部 ${total} 個詞語與例句</button>
-            <button id="btnVicKeepPlaying" class="arcade-btn btn-emerald w-full py-2.5 text-sm">🎮 繼續挑戰高分</button>
-            <button id="btnVicRestart" class="arcade-btn btn-slate w-full py-2 text-xs">🔄 重新開始新一局</button>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button id="btnVictoryBank" class="arcade-btn btn-blue w-full py-3 text-base">📖 複習全部 ${VOCAB_LIST.length} 個詞語</button>
+            <button id="btnVictoryAgain" class="arcade-btn btn-yellow w-full py-3 text-base">再玩一次 ↻</button>
           </div>
         `);
-        document.getElementById('btnVicBank').addEventListener('click', openWordBank);
-        document.getElementById('btnVicKeepPlaying').addEventListener('click', () => {
-          hideOverlay();
-          state.mode = 'playing';
-          state.graceTimer = 1.6;
-        });
-        document.getElementById('btnVicRestart').addEventListener('click', startNewGame);
+
+        document.getElementById('btnVictoryBank').addEventListener('click', openWordBank);
+        document.getElementById('btnVictoryAgain').addEventListener('click', startNewGame);
+      }
+
+      function showGameOverOverlay() {
+        state.mode = 'gameover';
+        showOverlay(`
+          <div class="text-5xl">👻</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-rose-400">遊戲結束</h2>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            本局分數：<span class="font-arcade text-yellow-300 text-sm">${state.score.toLocaleString()}</span><br/>
+            已收集詞語：<span class="text-cyan-300 font-bold">${state.unlockedIndices.length} / ${VOCAB_LIST.length}</span>
+          </p>
+          <div class="w-full flex flex-col gap-2.5 mt-1">
+            <button id="btnGameOverRetry" class="arcade-btn btn-yellow w-full py-3.5 text-base">再挑戰一次 ↻</button>
+            <button id="btnGameOverBank" class="arcade-btn btn-blue w-full py-2.5 text-sm">📖 查看已收集詞語</button>
+          </div>
+        `);
+
+        document.getElementById('btnGameOverRetry').addEventListener('click', startNewGame);
+        document.getElementById('btnGameOverBank').addEventListener('click', openWordBank);
+      }
+
+      function startNewGame() {
+        closeWordModalSilent();
+        state.score = 0;
+        state.lives = 3;
+        state.round = 1;
+        state.unlockedIndices = [];
+        state.activeWordObj = null;
+        state.pendingObstacle = null;
+        state.victoryShown = false;
+        state.particles = [];
+        state.floatingTexts = [];
+
+        buildWordDeck();
+        state.roundTargetCount = computeRoundWordCount(VOCAB_LIST.length);
+        state.roundClearedCount = 0;
+
+        cloneMaze();
+        generateObstacles(state.roundTargetCount);
+        resetEntities(true);
+        state.mode = 'playing';
+        updateHUD();
+        updatePauseButtonUI();
+        hideOverlay();
+      }
+
+      function startNextRound() {
+        const remaining = VOCAB_LIST.length - state.unlockedIndices.length;
+        if (remaining <= 0) {
+          showVictoryOverlay();
+          return;
+        }
+        state.round++;
+        state.roundTargetCount = computeRoundWordCount(remaining);
+        state.roundClearedCount = 0;
+        state.particles = [];
+        state.floatingTexts = [];
+
+        cloneMaze();
+        generateObstacles(state.roundTargetCount);
+        resetEntities(true);
+        state.mode = 'playing';
+        updateHUD();
+        updatePauseButtonUI();
+        hideOverlay();
       }
 
       /* =======================================================
-         9. CHINESE WORD POP-UP & LIGHT BULB HINT LOGIC
+         9. MOVEMENT, COLLISIONS & WORD POP-UP LOGIC
          ======================================================= */
-      function highlightWordInSentence(sentence, word) {
-        // Safely escape & highlight every occurrence of the target Chinese word
-        const parts = sentence.split(word);
-        const wrapper = document.createElement('span');
-        parts.forEach((part, idx) => {
-          wrapper.appendChild(document.createTextNode(part));
-          if (idx < parts.length - 1) {
-            const mark = document.createElement('span');
-            mark.className = 'word-highlight';
-            mark.textContent = word;
-            wrapper.appendChild(mark);
-          }
-        });
-        return wrapper;
+      function isWallForPacman(col, row) {
+        if (row < 0 || row >= GRID_SIZE) return true;
+        // Horizontal wrap-around tunnel on row 9
+        if (col < 0 || col >= GRID_SIZE) return row !== 9;
+        const cell = state.grid[row][col];
+        return cell === 1 || cell === 4;
       }
 
-      function triggerNextWordPopup(obstacle) {
-        const nextPos = state.unlockedIndices.length;
-        if (nextPos >= state.wordDeck.length) return;
+      function isWallForGhost(col, row, allowDoor) {
+        if (row < 0 || row >= GRID_SIZE) return true;
+        if (col < 0 || col >= GRID_SIZE) return row !== 9;
+        const cell = state.grid[row][col];
+        if (cell === 1) return true;
+        if (cell === 4 && !allowDoor) return true;
+        return false;
+      }
 
-        const vocabIndex = state.wordDeck[nextPos];
-        const wordObj = VOCAB_LIST[vocabIndex];
-        state.unlockedIndices.push(vocabIndex);
-        state.activeWordObj = wordObj;
-        state.pendingObstacle = obstacle || null;
+      function spawnCandyParticles(col, row, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const spd = 1.2 + Math.random() * 2.8;
+          state.particles.push({
+            x: col + 0.5,
+            y: row + 0.5,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            color,
+            size: 2 + Math.random() * 2.5,
+            life: 0.35 + Math.random() * 0.25,
+            maxLife: 0.6
+          });
+        }
+      }
 
-        // Pause gameplay smoothly
-        state.mode = 'word_popup';
-        state.modalOpenedAt = performance.now();
-        audio.playWordPopup();
-        updateHUD();
+      function updatePacman(dt) {
+        const p = state.pacman;
+        if (!p) return;
 
-        // Populate Modal UI
-        const obsEmoji = obstacle ? obstacle.emoji : '🚧';
-        modalObstacleBadge.textContent = `${obsEmoji} 遇到障礙！突破詞語關卡`;
-        modalWordProgress.textContent = `本回 ${state.roundClearedCount + 1}/${state.roundTargetCount} · 總計 ${state.unlockedIndices.length}/${VOCAB_LIST.length}`;
-        modalWordText.textContent = wordObj.word;
-
-        // Auto-fit typography for 4-character idioms vs 2-character words
-        if (wordObj.word.length >= 4) {
-          modalWordText.className = 'text-4xl sm:text-5xl font-black tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-400 drop-shadow-[0_4px_14px_rgba(250,204,21,0.45)] pl-[0.12em]';
-        } else {
-          modalWordText.className = 'text-5xl sm:text-6xl font-black tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-b from-white via-yellow-200 to-amber-400 drop-shadow-[0_4px_14px_rgba(250,204,21,0.45)] pl-[0.18em]';
+        // Immediate reversal is always allowed
+        if (p.nextDir !== DIRS.none && p.nextDir.name === p.dir.opposite) {
+          p.dir = p.nextDir;
+          p.facing = p.dir;
         }
 
-        // Reset Light Bulb & Hint Box to collapsed/unlit state
+        const cx = Math.round(p.x);
+        const cy = Math.round(p.y);
+        const distToCenter = Math.hypot(p.x - cx, p.y - cy);
+
+        // Try turning at or near tile center
+        if (p.nextDir !== DIRS.none && distToCenter < 0.24) {
+          if (!isWallForPacman(cx + p.nextDir.x, cy + p.nextDir.y)) {
+            if (p.dir !== p.nextDir) {
+              p.x = cx;
+              p.y = cy;
+              p.dir = p.nextDir;
+              p.facing = p.dir;
+            }
+          }
+        }
+
+        // Move in current direction
+        if (p.dir !== DIRS.none) {
+          const step = p.speed * dt;
+          const nx = p.x + p.dir.x * step;
+          const ny = p.y + p.dir.y * step;
+          const aheadCol = Math.round(p.x) + p.dir.x;
+          const aheadRow = Math.round(p.y) + p.dir.y;
+
+          // Check if stepping past tile center into a wall
+          const crossedCenterX = (p.dir.x > 0 && nx > cx) || (p.dir.x < 0 && nx < cx);
+          const crossedCenterY = (p.dir.y > 0 && ny > cy) || (p.dir.y < 0 && ny < cy);
+
+          if ((crossedCenterX || crossedCenterY) && isWallForPacman(aheadCol, aheadRow)) {
+            p.x = cx;
+            p.y = cy;
+            p.dir = DIRS.none;
+          } else {
+            p.x = nx;
+            p.y = ny;
+            p.mouthPhase += dt * 15;
+          }
+
+          // Tunnel wrap-around
+          if (p.x < -0.45) p.x = GRID_SIZE - 0.55;
+          else if (p.x > GRID_SIZE - 0.55) p.x = -0.45;
+        }
+
+        // Eat regular candies at current tile
+        const tileCol = Math.max(0, Math.min(GRID_SIZE - 1, Math.round(p.x)));
+        const tileRow = Math.max(0, Math.min(GRID_SIZE - 1, Math.round(p.y)));
+        if (state.grid[tileRow] && state.grid[tileRow][tileCol] === 0) {
+          state.grid[tileRow][tileCol] = 2;
+          state.score += 10;
+          audio.playChomp();
+          const cColor = (state.candyColors[tileRow] && state.candyColors[tileRow][tileCol]) || '#fde047';
+          spawnCandyParticles(tileCol, tileRow, cColor, 5);
+          updateHUD();
+        }
+
+        // Check collision with any active Word Power Potion (🧪)
+        for (const obs of state.obstacles) {
+          if (obs.cleared) continue;
+          if (Math.hypot(p.x - obs.col, p.y - obs.row) < 0.48) {
+            triggerNextWordPopup(obs);
+            return;
+          }
+        }
+      }
+
+      function updateGhosts(dt) {
+        // Tick down ghost-eating power mode timer
+        if (state.frightenedTimer > 0) {
+          state.frightenedTimer = Math.max(0, state.frightenedTimer - dt);
+          if (state.frightenedTimer === 0) {
+            state.ghostCombo = 0;
+            state.ghosts.forEach(g => { g.frightened = false; });
+          }
+        }
+
+        const p = state.pacman;
+        // Alternate gently between roaming corners (scatter) and pursuing (chase)
+        const isScatterPhase = (state.time % 14) < 4.5;
+
+        function chooseGhostDirection(g, cx, cy) {
+          // Gather open directions (avoid immediate 180-degree reversal unless dead-end)
+          let choices = DIR_LIST.filter(d => {
+            if (d.name === g.dir.opposite) return false;
+            return !isWallForGhost(cx + d.x, cy + d.y, false);
+          });
+
+          if (choices.length === 0) {
+            choices = DIR_LIST.filter(d => !isWallForGhost(cx + d.x, cy + d.y, false));
+          }
+          if (choices.length === 0) return DIRS.none;
+          if (choices.length === 1) return choices[0];
+
+          if (g.frightened) {
+            // Flee away from Pac-Man when edible
+            choices.sort((a, b) => {
+              const da = Math.hypot((cx + a.x) - p.x, (cy + a.y) - p.y);
+              const db = Math.hypot((cx + b.x) - p.x, (cy + b.y) - p.y);
+              return db - da;
+            });
+            return (choices.length > 1 && Math.random() < 0.3) ? choices[1] : choices[0];
+          }
+
+          // Occasional playful random turn so all 4 ghosts spread across the maze
+          if (Math.random() < 0.28) {
+            return choices[Math.floor(Math.random() * choices.length)];
+          }
+
+          // Determine target tile based on each ghost's unique personality
+          let tx = p.x;
+          let ty = p.y;
+          if (isScatterPhase) {
+            tx = g.scatterX;
+            ty = g.scatterY;
+          } else if (g.name === 'Pinky') {
+            tx = p.x + p.facing.x * 4;
+            ty = p.y + p.facing.y * 4;
+          } else if (g.name === 'Inky') {
+            tx = p.x - p.facing.x * 3;
+            ty = p.y - p.facing.y * 3;
+          } else if (g.name === 'Clyde') {
+            const distToPac = Math.hypot(cx - p.x, cy - p.y);
+            if (distToPac < 5.5) {
+              tx = g.scatterX;
+              ty = g.scatterY;
+            }
+          }
+
+          choices.sort((a, b) => {
+            const da = Math.hypot((cx + a.x) - tx, (cy + a.y) - ty);
+            const db = Math.hypot((cx + b.x) - tx, (cy + b.y) - ty);
+            return da - db;
+          });
+          return choices[0];
+        }
+
+        state.ghosts.forEach((g, idx) => {
+          // 1) Waiting inside Ghost House
+          if (g.inHouse) {
+            if (g.releaseTimer > 0) {
+              g.releaseTimer -= dt;
+              // Gentle lively idle bobbing while waiting to emerge
+              g.y = g.homeY + Math.sin(state.time * 7 + idx * 1.7) * 0.14;
+              return;
+            }
+            const exitSpeed = 3.2 * dt;
+            if (Math.abs(g.x - 9) > 0.08) {
+              g.x += Math.sign(9 - g.x) * Math.min(exitSpeed, Math.abs(9 - g.x));
+              g.dir = g.x < 9 ? DIRS.right : DIRS.left;
+            } else {
+              g.x = 9;
+              g.y -= exitSpeed;
+              g.dir = DIRS.up;
+              if (g.y <= 7) {
+                g.y = 7;
+                g.inHouse = false;
+                g.dir = Math.random() < 0.5 ? DIRS.left : DIRS.right;
+                g.lastDecX = -99;
+                g.lastDecY = -99;
+              }
+            }
+            return;
+          }
+
+          // 2) Eaten eyes returning smoothly to Ghost House
+          if (g.eaten) {
+            const targetX = 9;
+            const targetY = 7;
+            const dx = targetX - g.x;
+            const dy = targetY - g.y;
+            const dist = Math.hypot(dx, dy);
+            const returnStep = 6.2 * dt;
+            if (dist <= returnStep + 0.15) {
+              g.x = g.homeX;
+              g.y = g.homeY;
+              g.eaten = false;
+              g.frightened = false;
+              g.inHouse = true;
+              g.releaseTimer = 1.4;
+              g.lastDecX = -99;
+              g.lastDecY = -99;
+            } else {
+              g.x += (dx / dist) * returnStep;
+              g.y += (dy / dist) * returnStep;
+              g.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? DIRS.right : DIRS.left) : (dy > 0 ? DIRS.down : DIRS.up);
+            }
+            return;
+          }
+
+          // 3) Smooth Tile-to-Tile Maze Navigation (Bug-free center stepping)
+          const moveSpeed = g.frightened ? g.speed * 0.62 : g.speed;
+          let remaining = moveSpeed * dt;
+          let safety = 0;
+
+          while (remaining > 0.0001 && safety < 3) {
+            safety++;
+            const cx = Math.round(g.x);
+            const cy = Math.round(g.y);
+            const atCenter = Math.abs(g.x - cx) < 0.001 && Math.abs(g.y - cy) < 0.001;
+
+            if (atCenter) {
+              g.x = cx;
+              g.y = cy;
+              const blockedAhead = g.dir === DIRS.none || isWallForGhost(cx + g.dir.x, cy + g.dir.y, false);
+              if (g.lastDecX !== cx || g.lastDecY !== cy || blockedAhead) {
+                g.dir = chooseGhostDirection(g, cx, cy);
+                g.lastDecX = cx;
+                g.lastDecY = cy;
+              }
+            }
+
+            if (g.dir === DIRS.none) break;
+
+            // Keep perpendicular coordinate aligned to corridor center
+            if (g.dir.x !== 0) g.y = Math.round(g.y);
+            if (g.dir.y !== 0) g.x = Math.round(g.x);
+
+            // Compute exact distance to the next tile center ahead
+            let targetX = g.x;
+            let targetY = g.y;
+            let distToNext = 0;
+
+            if (g.dir.x > 0) {
+              targetX = Math.floor(g.x + 1e-5) + 1;
+              distToNext = targetX - g.x;
+            } else if (g.dir.x < 0) {
+              targetX = Math.ceil(g.x - 1e-5) - 1;
+              distToNext = g.x - targetX;
+            } else if (g.dir.y > 0) {
+              targetY = Math.floor(g.y + 1e-5) + 1;
+              distToNext = targetY - g.y;
+            } else if (g.dir.y < 0) {
+              targetY = Math.ceil(g.y - 1e-5) - 1;
+              distToNext = g.y - targetY;
+            }
+
+            if (remaining >= distToNext) {
+              g.x = targetX;
+              g.y = targetY;
+              remaining -= distToNext;
+            } else {
+              g.x += g.dir.x * remaining;
+              g.y += g.dir.y * remaining;
+              remaining = 0;
+            }
+
+            // Horizontal wrap-around tunnel on row 9
+            if (g.x < -0.45) {
+              g.x = GRID_SIZE - 0.55;
+              g.lastDecX = -99;
+              g.lastDecY = -99;
+            } else if (g.x > GRID_SIZE - 0.55) {
+              g.x = -0.45;
+              g.lastDecX = -99;
+              g.lastDecY = -99;
+            }
+          }
+        });
+      }
+
+      function checkGhostCollisions() {
+        const p = state.pacman;
+        if (!p || state.mode !== 'playing') return;
+
+        for (const g of state.ghosts) {
+          if (g.eaten || g.inHouse) continue;
+          const dist = Math.hypot(p.x - g.x, p.y - g.y);
+          if (dist < 0.62) {
+            if (g.frightened) {
+              // Eat frightened ghost for combo bonus points!
+              g.eaten = true;
+              g.frightened = false;
+              state.ghostCombo++;
+              const bonus = 200 * Math.pow(2, Math.min(3, state.ghostCombo - 1));
+              state.score += bonus;
+              audio.playEatGhost();
+              spawnCandyParticles(g.x, g.y, '#38bdf8', 14);
+              state.floatingTexts.push({
+                x: g.x + 0.5,
+                y: g.y + 0.2,
+                text: `+${bonus}`,
+                color: '#38bdf8',
+                life: 1.0
+              });
+              updateHUD();
+            } else if (state.graceTimer <= 0) {
+              // Pac-Man caught by a ghost
+              state.mode = 'dying';
+              state.deathTimer = 1.05;
+              audio.playLoseLife();
+              spawnCandyParticles(p.x, p.y, '#facc15', 18);
+              return;
+            }
+          }
+        }
+      }
+
+      function updateFX(dt) {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) state.particles.splice(i, 1);
+        }
+
+        for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatingTexts[i];
+          ft.y -= 1.1 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+        }
+      }
+
+      /* =======================================================
+         10. WORD POP-UP MODAL & POWER MODE CONTROLLER
+         ======================================================= */
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatSentenceWithHighlight(sentence, word) {
+        const safeSentence = escapeHTML(sentence);
+        const safeWord = escapeHTML(word);
+        return safeSentence.split(safeWord).join(`<span class="word-highlight">${safeWord}</span>`);
+      }
+
+      function triggerNextWordPopup(obs) {
+        state.mode = 'word_popup';
+        state.pendingObstacle = obs;
+        state.modalOpenedAt = performance.now();
+
+        // Pick next unseen word from the shuffled/sequential deck
+        let wordIndex = state.wordDeck.find(idx => !state.unlockedIndices.includes(idx));
+        if (wordIndex === undefined) {
+          wordIndex = Math.floor(Math.random() * VOCAB_LIST.length);
+        }
+        if (!state.unlockedIndices.includes(wordIndex)) {
+          state.unlockedIndices.push(wordIndex);
+        }
+
+        const wordObj = VOCAB_LIST[wordIndex];
+        state.activeWordObj = wordObj;
+
+        // Populate Word Pop-up Modal
+        modalObstacleBadge.textContent = `${obs.emoji} 吃到詞語妙藥！解鎖反擊神力`;
+        modalWordProgress.textContent = `第 ${state.unlockedIndices.length} / ${VOCAB_LIST.length} 個`;
+        modalWordText.textContent = wordObj.word;
+
+        // Auto-adjust typography for 4-character idioms so they stay single-line on mobile
+        if (wordObj.word.length >= 4) {
+          modalWordText.classList.remove('text-5xl', 'sm:text-6xl', 'tracking-[0.18em]', 'pl-[0.18em]');
+          modalWordText.classList.add('text-4xl', 'sm:text-5xl', 'tracking-[0.08em]', 'pl-[0.08em]');
+        } else {
+          modalWordText.classList.remove('text-4xl', 'sm:text-5xl', 'tracking-[0.08em]', 'pl-[0.08em]');
+          modalWordText.classList.add('text-5xl', 'sm:text-6xl', 'tracking-[0.18em]', 'pl-[0.18em]');
+        }
+
+        // Reset light bulb hint state
         modalHintBox.classList.add('hidden');
         modalHintBox.classList.remove('animate-hint');
+        modalHintText.innerHTML = formatSentenceWithHighlight(wordObj.sentence, wordObj.word);
         btnHintBulb.classList.remove('lit');
         btnHintBulb.classList.add('bulb-invite');
         btnHintBulb.setAttribute('aria-expanded', 'false');
         bulbBtnLabel.textContent = '點按燈泡查看例句提示';
-        updateBulbRays(false);
 
-        // Prepare highlighted hint text
-        modalHintText.innerHTML = '';
-        modalHintText.appendChild(highlightWordInSentence(wordObj.sentence, wordObj.word));
+        // Update button text if this is the final word of the round or game
+        const isLastWordOfGame = state.unlockedIndices.length >= VOCAB_LIST.length;
+        const isLastPotionOfRound = (state.roundClearedCount + 1) >= state.roundTargetCount;
+        const btnLabel = btnContinueGame.querySelector('span');
+        if (btnLabel) {
+          if (isLastWordOfGame) {
+            btnLabel.textContent = '完成最後詞語・查看通關！';
+          } else if (isLastPotionOfRound) {
+            btnLabel.textContent = '完成本回合妙藥！';
+          } else {
+            btnLabel.textContent = '發動妙藥・反吃幽靈！';
+          }
+        }
 
-        // Display modal
         wordModal.classList.remove('hidden');
         wordModal.classList.add('flex');
-      }
-
-      function updateBulbRays(isLit) {
-        const rays = btnHintBulb.querySelectorAll('.bulb-ray');
-        const glass = btnHintBulb.querySelector('.bulb-glass');
-        rays.forEach(r => {
-          r.style.opacity = isLit ? '1' : '0.35';
-        });
-        if (glass) {
-          glass.setAttribute('fill', isLit ? '#fef08a' : 'rgba(250, 204, 21, 0.18)');
-        }
+        audio.playWordPopup();
+        updateHUD();
       }
 
       function toggleWordHint() {
-        if (!state.activeWordObj) return;
         const isHidden = modalHintBox.classList.contains('hidden');
         if (isHidden) {
           modalHintBox.classList.remove('hidden');
@@ -1301,111 +1595,125 @@
           btnHintBulb.classList.add('lit');
           btnHintBulb.classList.remove('bulb-invite');
           btnHintBulb.setAttribute('aria-expanded', 'true');
-          bulbBtnLabel.textContent = '例句提示已亮起';
-          updateBulbRays(true);
+          bulbBtnLabel.textContent = '已點亮燈泡（再次點按隱藏）';
           audio.playBulbClick();
         } else {
           modalHintBox.classList.add('hidden');
+          modalHintBox.classList.remove('animate-hint');
           btnHintBulb.classList.remove('lit');
           btnHintBulb.classList.add('bulb-invite');
           btnHintBulb.setAttribute('aria-expanded', 'false');
           bulbBtnLabel.textContent = '點按燈泡查看例句提示';
-          updateBulbRays(false);
         }
       }
 
+      function activatePowerMode() {
+        // Turn all non-eaten ghosts blue & edible so Pac-Man can hunt them!
+        state.frightenedTimer = 8.0;
+        state.ghostCombo = 0;
+        state.ghosts.forEach(g => {
+          if (!g.eaten) {
+            g.frightened = true;
+            if (!g.inHouse && g.dir.opposite !== 'none') {
+              g.dir = DIRS[g.dir.opposite];
+              g.lastDecX = -99;
+              g.lastDecY = -99;
+            }
+          }
+        });
+        audio.playPowerCandy();
+      }
+
       function closeWordModalSilent() {
-        wordModal.classList.add('hidden');
-        wordModal.classList.remove('flex');
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (wordModal) {
+          wordModal.classList.add('hidden');
+          wordModal.classList.remove('flex');
         }
       }
 
       function continueFromWordModal() {
         if (state.mode !== 'word_popup') return;
-        // Brief guard so holding Space/Enter right before hitting an obstacle doesn't accidentally skip
-        if (performance.now() - state.modalOpenedAt < 260) return;
+        // Prevent accidental instant dismissal from held keys
+        if (performance.now() - state.modalOpenedAt < 240) return;
 
         closeWordModalSilent();
 
-        // Clear the encountered obstacle with celebratory burst & bonus score
-        if (state.pendingObstacle) {
+        if (state.pendingObstacle && !state.pendingObstacle.cleared) {
           const obs = state.pendingObstacle;
           obs.cleared = true;
-          state.pendingObstacle = null;
           state.roundClearedCount++;
           state.score += 100;
-          spawnCandyParticles(obs.col, obs.row, '#facc15', 16);
+          spawnCandyParticles(obs.col, obs.row, '#facc15', 14);
+          spawnCandyParticles(obs.col, obs.row, '#22d3ee', 10);
           state.floatingTexts.push({
             x: obs.col + 0.5,
-            y: obs.row + 0.25,
+            y: obs.row + 0.2,
             text: '+100',
-            color: '#4ade80',
+            color: '#fde047',
             life: 1.0
           });
-          audio.playEatGhost();
-          updateHUD();
         }
+        state.pendingObstacle = null;
+        updateHUD();
 
-        // Check if player just unlocked the final word of the entire 32-word list!
-        if (state.unlockedIndices.length >= VOCAB_LIST.length && !state.victoryShown) {
+        if (state.unlockedIndices.length >= VOCAB_LIST.length) {
           showVictoryOverlay();
           return;
         }
 
-        // Check if all 8–10 obstacles in the current round are cleared!
         if (state.roundClearedCount >= state.roundTargetCount) {
           showRoundClearOverlay();
           return;
         }
 
-        // Resume with brief protective grace period so ghosts don't ambush immediately
         state.mode = 'playing';
-        state.graceTimer = 1.4;
+        state.graceTimer = 0.6;
+        activatePowerMode();
       }
 
       /* =======================================================
-         10. WORD BANK REVIEW MODAL
+         11. WORD BANK REVIEW MODAL
          ======================================================= */
       function openWordBank() {
-        if (state.mode === 'playing') {
-          state.prevModeBeforeBank = 'playing';
+        state.wasPlayingBeforeBank = state.mode === 'playing';
+        if (state.wasPlayingBeforeBank) {
           state.mode = 'paused';
           updatePauseButtonUI();
-        } else {
-          state.prevModeBeforeBank = state.mode;
         }
 
-        const unlockedSet = new Set(state.unlockedIndices);
         wordBankSubtitle.textContent = `已解鎖 ${state.unlockedIndices.length} / ${VOCAB_LIST.length} 個詞語`;
         wordBankList.innerHTML = '';
 
         VOCAB_LIST.forEach((item, idx) => {
-          const isUnlocked = unlockedSet.has(idx);
+          const unlocked = state.unlockedIndices.includes(idx);
           const card = document.createElement('div');
-          card.className = isUnlocked
-            ? 'rounded-2xl bg-slate-800/85 border border-amber-400/40 p-3.5 flex flex-col gap-2 shadow'
-            : 'rounded-2xl bg-slate-950/60 border border-slate-800 p-3.5 flex items-center justify-between opacity-55';
+          card.className = unlocked
+            ? 'rounded-2xl bg-slate-800/80 border border-blue-500/40 p-3.5 flex flex-col gap-2'
+            : 'rounded-2xl bg-slate-950/70 border border-slate-800 p-3.5 flex flex-col gap-1.5 opacity-60';
 
-          if (isUnlocked) {
-            const top = document.createElement('div');
-            top.className = 'flex items-center justify-between';
-            top.innerHTML = `<span class="text-xl font-black text-yellow-300 tracking-wider">${item.word}</span><span class="text-[11px] text-cyan-300 font-bold">#${idx + 1}</span>`;
-
-            const sent = document.createElement('p');
-            sent.className = 'text-xs sm:text-sm text-slate-200 leading-relaxed';
-            sent.appendChild(highlightWordInSentence(item.sentence, item.word));
-
-            card.appendChild(top);
-            card.appendChild(sent);
+          if (unlocked) {
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-black text-yellow-300 tracking-wider">${escapeHTML(item.word)}</span>
+                <button class="bank-speak-btn text-[11px] font-bold text-cyan-300 hover:text-cyan-100 bg-cyan-950/70 border border-cyan-500/35 px-2.5 py-0.5 rounded-full cursor-pointer">
+                  🔊 朗讀
+                </button>
+              </div>
+              <p class="text-xs leading-relaxed text-slate-200">${formatSentenceWithHighlight(item.sentence, item.word)}</p>
+            `;
+            card.querySelector('.bank-speak-btn').addEventListener('click', () => {
+              speakChinese(`${item.word}。${item.sentence}`);
+            });
           } else {
             card.innerHTML = `
-              <div class="flex items-center gap-2">
-                <span class="text-lg">🔒</span>
-                <span class="text-sm font-bold text-slate-500">尚未解鎖詞語</span>
+              <div class="flex items-center justify-between">
+                <span class="text-base font-bold text-slate-500 tracking-widest">？？？</span>
+                <span class="text-[11px] text-slate-500">#${idx + 1}</span>
               </div>
-              <span class="text-xs text-slate-600 font-bold">#${idx + 1}</span>
+              <p class="text-xs text-slate-500">在迷宮中尋找詞語妙藥 🧪 解鎖</p>
             `;
           }
           wordBankList.appendChild(card);
@@ -1416,399 +1724,43 @@
       }
 
       function closeWordBank() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
         wordBankModal.classList.add('hidden');
         wordBankModal.classList.remove('flex');
-        if (state.prevModeBeforeBank === 'playing') {
+        if (state.wasPlayingBeforeBank && state.mode === 'paused') {
           state.mode = 'playing';
-          state.graceTimer = 1.0;
+          state.graceTimer = 0.7;
           updatePauseButtonUI();
         }
-        state.prevModeBeforeBank = null;
+        state.wasPlayingBeforeBank = false;
       }
 
       /* =======================================================
-         11. MAZE COLLISION & GRID MOVEMENT ENGINE
-         ======================================================= */
-      function wrapCol(col) {
-        if (col < 0) return GRID_SIZE - 1;
-        if (col >= GRID_SIZE) return 0;
-        return col;
-      }
-
-      function canEntityMoveTo(col, row, isGhost = false, allowDoor = false) {
-        if (row < 0 || row >= GRID_SIZE) return false;
-        // Horizontal tunnel wrap-around on row 9
-        if (col < 0 || col >= GRID_SIZE) {
-          return row === 9;
-        }
-        const cell = state.grid[row][col];
-        if (cell === 1) return false;
-        if (cell === 4) return isGhost && allowDoor;
-        return true;
-      }
-
-      function spawnCandyParticles(gridX, gridY, color, count = 7) {
-        for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = 1.2 + Math.random() * 2.8;
-          state.particles.push({
-            x: gridX + 0.5,
-            y: gridY + 0.5,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color,
-            size: 2 + Math.random() * 2.5,
-            life: 0.35 + Math.random() * 0.25,
-            maxLife: 0.6
-          });
-        }
-      }
-
-      function handleEatTile(col, row) {
-        if (row < 0 || row >= GRID_SIZE || col < 0 || col >= GRID_SIZE) return;
-
-        // 1. Check if Pac-Man encountered an active Emoji Obstacle!
-        const obstacle = state.obstacles.find(o => !o.cleared && o.col === col && o.row === row);
-        if (obstacle) {
-          triggerNextWordPopup(obstacle);
-          return;
-        }
-
-        // 2. Check for normal candy or power candy
-        const cell = state.grid[row][col];
-        if (cell !== 0 && cell !== 3) return;
-
-        state.grid[row][col] = 2;
-        state.candiesRemaining--;
-
-        const candyColor = cell === 3 ? '#fef08a' : CANDY_COLORS[(col + row) % CANDY_COLORS.length];
-        spawnCandyParticles(col, row, candyColor, cell === 3 ? 14 : 6);
-
-        if (cell === 3) {
-          // Power Candy!
-          state.score += 50;
-          state.frightenedTimer = 7.0;
-          state.ghostCombo = 0;
-          state.ghosts.forEach(g => {
-            if (!g.eaten) {
-              g.frightened = true;
-              if (!g.inHouse && g.dir.opposite !== 'none') {
-                g.dir = DIRS[g.dir.opposite];
-              }
-            }
-          });
-          audio.playPowerCandy();
-          state.floatingTexts.push({ x: col + 0.5, y: row + 0.3, text: '+50', color: '#fde047', life: 0.8 });
-        } else {
-          // Regular Candy
-          state.score += 10;
-          audio.playChomp();
-        }
-
-        updateHUD();
-
-        // Refill candies if all regular candies are eaten so player can keep getting power-ups
-        if (state.candiesRemaining <= 0) {
-          refillCandies();
-        }
-      }
-
-      function updatePacman(dt) {
-        const p = state.pacman;
-        p.mouthPhase += dt * 14;
-
-        // Allow immediate 180-degree reversal at any position
-        if (p.nextDir !== DIRS.none && p.nextDir.name === p.dir.opposite) {
-          p.dir = p.nextDir;
-          p.facing = p.dir;
-        }
-
-        let remaining = p.speed * dt;
-        let safety = 0;
-
-        while (remaining > 0.0001 && safety < 4) {
-          safety++;
-          const cx = Math.round(p.x);
-          const cy = Math.round(p.y);
-          const distToCenter = Math.hypot(p.x - cx, p.y - cy);
-
-          // If currently stopped or right at tile center, evaluate turns
-          if (p.dir === DIRS.none || distToCenter < 0.03) {
-            if (distToCenter < 0.03) {
-              p.x = cx;
-              p.y = cy;
-              handleEatTile(wrapCol(cx), cy);
-              if (state.mode !== 'playing') return; // Stop immediately if Word Popup triggered!
-            }
-
-            // Try queued direction first
-            if (p.nextDir !== DIRS.none && canEntityMoveTo(cx + p.nextDir.x, cy + p.nextDir.y, false, false)) {
-              p.dir = p.nextDir;
-              p.facing = p.dir;
-            }
-
-            // Verify current direction is walkable
-            if (p.dir === DIRS.none || !canEntityMoveTo(cx + p.dir.x, cy + p.dir.y, false, false)) {
-              p.dir = DIRS.none;
-              break;
-            }
-          }
-
-          // Calculate distance to the next tile center along current direction
-          let distToNext;
-          if (p.dir.x > 0) distToNext = Math.floor(p.x + 0.001) + 1 - p.x;
-          else if (p.dir.x < 0) distToNext = p.x - (Math.ceil(p.x - 0.001) - 1);
-          else if (p.dir.y > 0) distToNext = Math.floor(p.y + 0.001) + 1 - p.y;
-          else distToNext = p.y - (Math.ceil(p.y - 0.001) - 1);
-
-          if (distToNext <= 0.0001) distToNext = 1;
-
-          const step = Math.min(remaining, distToNext);
-          p.x += p.dir.x * step;
-          p.y += p.dir.y * step;
-          remaining -= step;
-
-          // Keep perpendicular axis strictly aligned
-          if (p.dir.x !== 0) p.y = Math.round(p.y);
-          if (p.dir.y !== 0) p.x = Math.round(p.x);
-
-          // Tunnel wrap-around on row 9
-          if (p.x < -0.5) p.x += GRID_SIZE;
-          if (p.x > GRID_SIZE - 0.5) p.x -= GRID_SIZE;
-        }
-      }
-
-      function chooseGhostDirection(g, cx, cy) {
-        const allowDoor = g.inHouse || g.eaten;
-        const validDirs = DIR_LIST.filter(d => {
-          if (!canEntityMoveTo(cx + d.x, cy + d.y, true, allowDoor)) return false;
-          // Ghosts normally avoid immediate 180-degree turns unless stuck
-          if (d.name === g.dir.opposite) return false;
-          return true;
-        });
-
-        const choices = validDirs.length > 0
-          ? validDirs
-          : DIR_LIST.filter(d => canEntityMoveTo(cx + d.x, cy + d.y, true, allowDoor));
-
-        if (choices.length === 0) return DIRS.none;
-
-        // Target selection logic
-        let tx = state.pacman.x;
-        let ty = state.pacman.y;
-
-        if (g.eaten) {
-          // Eyes return to ghost house entrance (9,7) then inside (9,9)
-          tx = 9;
-          ty = (cy === 7 && cx === 9) || (cy === 8 && cx === 9) ? 9 : 7;
-        } else if (g.inHouse) {
-          // Exit ghost house via (9, 7)
-          tx = 9;
-          ty = 7;
-        } else if (g.frightened) {
-          // Flee semi-randomly away from Pac-Man
-          if (Math.random() < 0.45) {
-            return choices[Math.floor(Math.random() * choices.length)];
-          }
-          let bestDir = choices[0];
-          let maxDist = -1;
-          choices.forEach(d => {
-            const dist = Math.hypot((cx + d.x) - state.pacman.x, (cy + d.y) - state.pacman.y);
-            if (dist > maxDist) {
-              maxDist = dist;
-              bestDir = d;
-            }
-          });
-          return bestDir;
-        } else {
-          // Unique personality per ghost + slight organic randomness
-          if (Math.random() < 0.25) {
-            return choices[Math.floor(Math.random() * choices.length)];
-          }
-          if (g.id === 'pinky') {
-            tx = state.pacman.x + state.pacman.facing.x * 3;
-            ty = state.pacman.y + state.pacman.facing.y * 3;
-          } else if (g.id === 'inky') {
-            tx = state.pacman.x - state.pacman.facing.x * 2;
-            ty = state.pacman.y + state.pacman.facing.y * 2;
-          } else if (g.id === 'clyde') {
-            const dPac = Math.hypot(cx - state.pacman.x, cy - state.pacman.y);
-            if (dPac < 5) {
-              tx = 1;
-              ty = 17;
-            }
-          }
-        }
-
-        let bestDir = choices[0];
-        let minDist = Infinity;
-        choices.forEach(d => {
-          const dist = Math.hypot((cx + d.x) - tx, (cy + d.y) - ty);
-          if (dist < minDist) {
-            minDist = dist;
-            bestDir = d;
-          }
-        });
-        return bestDir;
-      }
-
-      function updateGhosts(dt) {
-        if (state.frightenedTimer > 0) {
-          state.frightenedTimer -= dt;
-          if (state.frightenedTimer <= 0) {
-            state.frightenedTimer = 0;
-            state.ghosts.forEach(g => { g.frightened = false; });
-          }
-        }
-
-        const levelSpeedBoost = Math.min(0.9, (state.level - 1) * 0.22);
-
-        state.ghosts.forEach(g => {
-          // Staggered release from ghost house
-          if (g.inHouse && g.releaseTimer > 0) {
-            g.releaseTimer -= dt;
-            // Gentle bobbing while waiting inside
-            g.y = 9 + Math.sin(state.time * 5 + (g.x * 2)) * 0.14;
-            return;
-          }
-
-          let moveSpeed = g.speed + levelSpeedBoost;
-          if (g.eaten) moveSpeed = 7.8;
-          else if (g.frightened) moveSpeed = 2.6;
-
-          let remaining = moveSpeed * dt;
-          let safety = 0;
-
-          while (remaining > 0.0001 && safety < 4) {
-            safety++;
-            const cx = Math.round(g.x);
-            const cy = Math.round(g.y);
-            const distToCenter = Math.hypot(g.x - cx, g.y - cy);
-
-            if (g.dir === DIRS.none || distToCenter < 0.04) {
-              g.x = cx;
-              g.y = cy;
-
-              // Check if ghost just exited the house
-              if (g.inHouse && cy === 7 && cx === 9) {
-                g.inHouse = false;
-              }
-              // Check if eaten ghost reached home to revive
-              if (g.eaten && cy === 9 && cx === 9) {
-                g.eaten = false;
-                g.frightened = false;
-                g.inHouse = true;
-                g.releaseTimer = 1.2;
-                return;
-              }
-
-              g.dir = chooseGhostDirection(g, cx, cy);
-              if (g.dir === DIRS.none) break;
-            }
-
-            let distToNext;
-            if (g.dir.x > 0) distToNext = Math.floor(g.x + 0.001) + 1 - g.x;
-            else if (g.dir.x < 0) distToNext = g.x - (Math.ceil(g.x - 0.001) - 1);
-            else if (g.dir.y > 0) distToNext = Math.floor(g.y + 0.001) + 1 - g.y;
-            else distToNext = g.y - (Math.ceil(g.y - 0.001) - 1);
-
-            if (distToNext <= 0.0001) distToNext = 1;
-
-            const step = Math.min(remaining, distToNext);
-            g.x += g.dir.x * step;
-            g.y += g.dir.y * step;
-            remaining -= step;
-
-            if (g.dir.x !== 0) g.y = Math.round(g.y);
-            if (g.dir.y !== 0) g.x = Math.round(g.x);
-
-            if (g.x < -0.5) g.x += GRID_SIZE;
-            if (g.x > GRID_SIZE - 0.5) g.x -= GRID_SIZE;
-          }
-        });
-      }
-
-      function checkGhostCollisions() {
-        const p = state.pacman;
-        for (const g of state.ghosts) {
-          if (g.eaten) continue;
-          const dist = Math.hypot(p.x - g.x, p.y - g.y);
-          if (dist < 0.62) {
-            if (g.frightened) {
-              // Eat frightened ghost!
-              g.eaten = true;
-              g.frightened = false;
-              state.ghostCombo++;
-              const bonus = 200 * Math.pow(2, state.ghostCombo - 1);
-              state.score += bonus;
-              audio.playEatGhost();
-              spawnCandyParticles(g.x, g.y, '#60a5fa', 12);
-              state.floatingTexts.push({
-                x: g.x + 0.5,
-                y: g.y + 0.3,
-                text: `+${bonus}`,
-                color: '#38bdf8',
-                life: 1.0
-              });
-              updateHUD();
-            } else if (state.graceTimer <= 0) {
-              // Pac-Man caught by ghost
-              state.mode = 'dying';
-              state.deathTimer = 1.1;
-              audio.playLoseLife();
-              spawnCandyParticles(p.x, p.y, '#facc15', 16);
-              return;
-            }
-          }
-        }
-      }
-
-      function updateFX(dt) {
-        // Particles
-        for (let i = state.particles.length - 1; i >= 0; i--) {
-          const pt = state.particles[i];
-          pt.x += pt.vx * dt;
-          pt.y += pt.vy * dt;
-          pt.life -= dt;
-          if (pt.life <= 0) state.particles.splice(i, 1);
-        }
-
-        // Floating Score Texts
-        for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
-          const ft = state.floatingTexts[i];
-          ft.y -= 1.2 * dt;
-          ft.life -= dt;
-          if (ft.life <= 0) state.floatingTexts.splice(i, 1);
-        }
-      }
-
-      /* =======================================================
-         12. CANVAS RENDERING ENGINE (Crisp High-DPI Arcade Art)
+         12. RESPONSIVE CANVAS & NEON ARCADE RENDERER
          ======================================================= */
       function resizeCanvas() {
+        if (!canvas || !canvasWrapper || !ctx) return;
         const rect = canvasWrapper.getBoundingClientRect();
-        const size = Math.max(240, Math.floor(rect.width));
+        const displaySize = Math.max(240, Math.floor(Math.min(rect.width, rect.height || rect.width)));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        canvas.width = Math.floor(size * dpr);
-        canvas.height = Math.floor(size * dpr);
+        canvas.width = Math.floor(displaySize * dpr);
+        canvas.height = Math.floor(displaySize * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        tileSize = size / GRID_SIZE;
+        tileSize = displaySize / GRID_SIZE;
         renderGame();
       }
 
       function drawRoundedRect(x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
         ctx.closePath();
       }
 
@@ -1818,127 +1770,149 @@
         for (let r = 0; r < GRID_SIZE; r++) {
           for (let c = 0; c < GRID_SIZE; c++) {
             const cell = state.grid[r][c];
-            const px = c * ts;
-            const py = r * ts;
+            const x = c * ts;
+            const y = r * ts;
 
             if (cell === 1) {
-              // Neon Arcade Maze Wall Block
-              const pad = Math.max(1.5, ts * 0.09);
-              drawRoundedRect(px + pad, py + pad, ts - pad * 2, ts - pad * 2, ts * 0.22);
-              ctx.fillStyle = '#0e1b4d';
+              // Neon Arcade Wall Block
+              const pad = Math.max(1, ts * 0.08);
+              ctx.fillStyle = '#0f1f4d';
+              drawRoundedRect(x + pad, y + pad, ts - pad * 2, ts - pad * 2, ts * 0.22);
               ctx.fill();
-              ctx.lineWidth = Math.max(1.4, ts * 0.08);
               ctx.strokeStyle = '#3b82f6';
-              ctx.stroke();
-
-              // Inner subtle highlight
-              drawRoundedRect(px + pad + 2, py + pad + 2, ts - (pad + 2) * 2, ts - (pad + 2) * 2, ts * 0.14);
-              ctx.strokeStyle = 'rgba(147, 197, 253, 0.25)';
-              ctx.lineWidth = 1;
+              ctx.lineWidth = Math.max(1.2, ts * 0.075);
               ctx.stroke();
             } else if (cell === 4) {
-              // Ghost House Pink Laser Gate
+              // Ghost House Gate
               ctx.fillStyle = '#f472b6';
-              ctx.fillRect(px + 2, py + ts * 0.42, ts - 4, ts * 0.18);
+              drawRoundedRect(x + ts * 0.08, y + ts * 0.38, ts * 0.84, ts * 0.24, ts * 0.12);
+              ctx.fill();
             } else if (cell === 0) {
-              // Cute Glowing Candy Pellet
-              const cx = px + ts * 0.5;
-              const cy = py + ts * 0.5;
-              const color = CANDY_COLORS[(c + r) % CANDY_COLORS.length];
-              const rad = Math.max(2.6, ts * 0.145);
-
-              // Subtle candy wrapper wings
-              ctx.fillStyle = color;
-              ctx.globalAlpha = 0.72;
-              ctx.beginPath();
-              ctx.moveTo(cx - rad * 1.65, cy - rad * 0.65);
-              ctx.lineTo(cx - rad * 0.85, cy);
-              ctx.lineTo(cx - rad * 1.65, cy + rad * 0.65);
-              ctx.closePath();
-              ctx.fill();
-
-              ctx.beginPath();
-              ctx.moveTo(cx + rad * 1.65, cy - rad * 0.65);
-              ctx.lineTo(cx + rad * 0.85, cy);
-              ctx.lineTo(cx + rad * 1.65, cy + rad * 0.65);
-              ctx.closePath();
-              ctx.fill();
-
-              // Main candy sphere
-              ctx.globalAlpha = 1;
+              // Regular Pastel Candy Pellet
+              const cx = x + ts * 0.5;
+              const cy = y + ts * 0.5;
+              const rad = Math.max(2.2, ts * 0.125);
+              ctx.fillStyle = (state.candyColors[r] && state.candyColors[r][c]) || '#fde047';
               ctx.beginPath();
               ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-              ctx.fillStyle = color;
               ctx.fill();
-
-              // Gloss shine
-              ctx.beginPath();
-              ctx.arc(cx - rad * 0.3, cy - rad * 0.3, rad * 0.32, 0, Math.PI * 2);
-              ctx.fillStyle = 'rgba(255,255,255,0.85)';
-              ctx.fill();
-            } else if (cell === 3) {
-              // Power Candy (Pulsing Star-Wrapped Mega Candy)
-              const cx = px + ts * 0.5;
-              const cy = py + ts * 0.5;
-              const pulse = 1 + Math.sin(state.time * 7) * 0.16;
-              const rad = Math.max(5.5, ts * 0.28) * pulse;
-
-              // Outer golden glow
-              const grad = ctx.createRadialGradient(cx, cy, rad * 0.2, cx, cy, rad * 1.7);
-              grad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-              grad.addColorStop(0.5, 'rgba(244, 114, 182, 0.55)');
-              grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(cx, cy, rad * 1.7, 0, Math.PI * 2);
-              ctx.fill();
-
-              // Core candy
-              ctx.beginPath();
-              ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-              ctx.fillStyle = '#fde047';
-              ctx.fill();
-              ctx.lineWidth = 1.5;
-              ctx.strokeStyle = '#ffffff';
-              ctx.stroke();
-
-              // Swirl stripe
-              ctx.beginPath();
-              ctx.arc(cx, cy, rad * 0.55, state.time * 4, state.time * 4 + Math.PI);
-              ctx.strokeStyle = '#ec4899';
-              ctx.lineWidth = 2;
-              ctx.stroke();
             }
           }
         }
 
-        // Draw all active Emoji Obstacles with glowing arcade hazard rings
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const emojiFontSize = Math.max(12, Math.floor(ts * 0.66));
-        ctx.font = `${emojiFontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        // Draw Glowing Word Power Potions (🧪)
+        const pulse = 0.5 + 0.5 * Math.sin(state.time * 5.2);
+        const bob = Math.sin(state.time * 4.2) * (ts * 0.07);
 
-        state.obstacles.forEach((obs, idx) => {
+        state.obstacles.forEach(obs => {
           if (obs.cleared) return;
           const cx = (obs.col + 0.5) * ts;
           const cy = (obs.row + 0.5) * ts;
-          const pulse = 1 + Math.sin(state.time * 4.5 + idx) * 0.08;
-          const ringR = ts * 0.42 * pulse;
 
-          // Glowing warning tile backdrop
+          // Outer pulsing magic aura
+          ctx.save();
+          const grad = ctx.createRadialGradient(cx, cy, ts * 0.1, cx, cy, ts * (0.52 + pulse * 0.12));
+          grad.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
+          grad.addColorStop(0.55, 'rgba(34, 211, 238, 0.32)');
+          grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+          ctx.arc(cx, cy, ts * (0.52 + pulse * 0.12), 0, Math.PI * 2);
           ctx.fill();
-          ctx.lineWidth = Math.max(1.3, ts * 0.06);
-          ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+
+          // Glowing potion ring
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.strokeStyle = pulse > 0.5 ? '#fde047' : '#38bdf8';
+          ctx.lineWidth = Math.max(1.5, ts * 0.075);
+          ctx.beginPath();
+          ctx.arc(cx, cy, ts * 0.38, 0, Math.PI * 2);
+          ctx.fill();
           ctx.stroke();
 
-          // Crisp Emoji Obstacle
-          ctx.fillText(obs.emoji, cx, cy + ts * 0.04);
+          // Potion Emoji
+          ctx.font = `${Math.floor(ts * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(obs.emoji, cx, cy + bob + ts * 0.03);
+          ctx.restore();
         });
-        ctx.restore();
+      }
+
+      function drawGhosts() {
+        const ts = tileSize;
+        const flashWhite = state.frightenedTimer > 0 && state.frightenedTimer < 2.2 && Math.floor(state.time * 10) % 2 === 0;
+
+        state.ghosts.forEach(g => {
+          const cx = (g.x + 0.5) * ts;
+          const cy = (g.y + 0.5) * ts;
+          const r = ts * 0.41;
+
+          ctx.save();
+          if (!g.eaten) {
+            // Classic scalloped ghost body
+            ctx.fillStyle = g.frightened ? (flashWhite ? '#f8fafc' : '#2563eb') : g.color;
+            ctx.beginPath();
+            ctx.arc(cx, cy - r * 0.12, r, Math.PI, 0, false);
+            ctx.lineTo(cx + r, cy + r * 0.85);
+
+            // Animated wavy bottom skirt
+            const waveOffset = Math.sin(state.time * 12 + g.homeX) * (r * 0.12);
+            const feet = 3;
+            const footW = (r * 2) / feet;
+            for (let i = 0; i < feet; i++) {
+              const fx = cx + r - i * footW;
+              ctx.quadraticCurveTo(
+                fx - footW * 0.5,
+                cy + r * 0.45 + (i % 2 === 0 ? waveOffset : -waveOffset),
+                fx - footW,
+                cy + r * 0.85
+              );
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            if (g.frightened) {
+              // Frightened eyes & wavy mouth
+              const eyeColor = flashWhite ? '#ef4444' : '#fef08a';
+              ctx.fillStyle = eyeColor;
+              ctx.beginPath();
+              ctx.arc(cx - r * 0.34, cy - r * 0.16, r * 0.15, 0, Math.PI * 2);
+              ctx.arc(cx + r * 0.34, cy - r * 0.16, r * 0.15, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.strokeStyle = eyeColor;
+              ctx.lineWidth = Math.max(1.3, ts * 0.06);
+              ctx.beginPath();
+              ctx.moveTo(cx - r * 0.52, cy + r * 0.28);
+              ctx.lineTo(cx - r * 0.26, cy + r * 0.14);
+              ctx.lineTo(cx, cy + r * 0.28);
+              ctx.lineTo(cx + r * 0.26, cy + r * 0.14);
+              ctx.lineTo(cx + r * 0.52, cy + r * 0.28);
+              ctx.stroke();
+              ctx.restore();
+              return;
+            }
+          }
+
+          // Expressive eyes looking in movement direction
+          const lookX = g.dir.x * r * 0.14;
+          const lookY = g.dir.y * r * 0.14;
+          const eyeY = cy - r * 0.18;
+
+          [-0.34, 0.34].forEach(offset => {
+            const ex = cx + r * offset;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY, r * 0.24, r * 0.3, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(ex + lookX, eyeY + lookY, r * 0.13, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        });
       }
 
       function drawPacman() {
@@ -1947,147 +1921,66 @@
         const ts = tileSize;
         const cx = (p.x + 0.5) * ts;
         const cy = (p.y + 0.5) * ts;
-        const rad = ts * 0.43;
+        const r = ts * 0.43;
 
-        // Blink gently during grace invulnerability
-        if (state.graceTimer > 0 && Math.floor(state.time * 12) % 2 === 0) {
-          ctx.globalAlpha = 0.55;
-        }
+        ctx.save();
 
-        let angleOffset = 0;
-        if (p.facing === DIRS.right) angleOffset = 0;
-        else if (p.facing === DIRS.down) angleOffset = Math.PI * 0.5;
-        else if (p.facing === DIRS.left) angleOffset = Math.PI;
-        else if (p.facing === DIRS.up) angleOffset = -Math.PI * 0.5;
-
-        let mouthAngle;
-        if (state.mode === 'dying') {
-          const progress = Math.min(1, (1.1 - state.deathTimer) / 1.0);
-          mouthAngle = Math.PI * progress;
-        } else {
-          mouthAngle = 0.08 + Math.abs(Math.sin(p.mouthPhase)) * 0.34 * Math.PI;
-        }
-
-        if (mouthAngle < Math.PI - 0.05) {
-          ctx.save();
-          ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+        // Glowing power aura ring while ghost-eating potion is active
+        if (state.frightenedTimer > 0 && state.mode !== 'dying') {
+          const ratio = Math.min(1, state.frightenedTimer / 8.0);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = Math.max(2, ts * 0.1);
+          ctx.shadowColor = '#38bdf8';
           ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, rad, angleOffset + mouthAngle, angleOffset + Math.PI * 2 - mouthAngle);
-          ctx.closePath();
+          ctx.arc(cx, cy, r * 1.24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+
+        // Facing angle
+        let angle = 0;
+        if (p.facing === DIRS.right) angle = 0;
+        else if (p.facing === DIRS.down) angle = Math.PI / 2;
+        else if (p.facing === DIRS.left) angle = Math.PI;
+        else if (p.facing === DIRS.up) angle = -Math.PI / 2;
+
+        // Mouth opening animation (or dramatic death fold)
+        let mouth = 0.28 * (0.5 + 0.5 * Math.sin(p.mouthPhase));
+        if (state.mode === 'dying') {
+          const progress = 1 - Math.max(0, state.deathTimer / 1.05);
+          mouth = 0.25 + progress * (Math.PI - 0.26);
+        }
+
+        if (mouth < Math.PI - 0.04) {
           ctx.fillStyle = '#facc15';
+          ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, angle + mouth, angle + Math.PI * 2 - mouth);
+          ctx.closePath();
           ctx.fill();
-          ctx.restore();
+          ctx.shadowBlur = 0;
 
-          // Expressive Eye (when alive)
+          // Eye dot
           if (state.mode !== 'dying') {
-            let ex = cx;
-            let ey = cy;
-            if (p.facing === DIRS.right) { ex += rad * 0.12; ey -= rad * 0.45; }
-            else if (p.facing === DIRS.left) { ex -= rad * 0.12; ey -= rad * 0.45; }
-            else if (p.facing === DIRS.up) { ex += rad * 0.42; ey -= rad * 0.15; }
-            else if (p.facing === DIRS.down) { ex += rad * 0.42; ey += rad * 0.15; }
-
-            ctx.beginPath();
-            ctx.arc(ex, ey, Math.max(1.8, rad * 0.16), 0, Math.PI * 2);
+            const eyeAngle = angle - Math.PI * 0.35;
+            const ex = cx + Math.cos(eyeAngle) * (r * 0.48);
+            const ey = cy + Math.sin(eyeAngle) * (r * 0.48);
             ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(ex, ey, Math.max(1.6, r * 0.15), 0, Math.PI * 2);
             ctx.fill();
           }
         }
-
-        ctx.globalAlpha = 1;
-      }
-
-      function drawGhosts() {
-        const ts = tileSize;
-        const r = ts * 0.42;
-
-        state.ghosts.forEach(g => {
-          const cx = (g.x + 0.5) * ts;
-          const cy = (g.y + 0.5) * ts;
-
-          // Body (hidden if eaten, showing only eyes)
-          if (!g.eaten) {
-            let bodyColor = g.color;
-            if (g.frightened) {
-              const flashing = state.frightenedTimer < 2.2 && Math.floor(state.time * 10) % 2 === 0;
-              bodyColor = flashing ? '#f8fafc' : '#2563eb';
-            }
-
-            ctx.save();
-            ctx.shadowColor = bodyColor;
-            ctx.shadowBlur = 8;
-            ctx.fillStyle = bodyColor;
-
-            ctx.beginPath();
-            // Rounded top dome
-            ctx.arc(cx, cy - r * 0.12, r, Math.PI, 0, false);
-            ctx.lineTo(cx + r, cy + r * 0.85);
-
-            // Animated wavy bottom skirt
-            const waveShift = Math.sin(state.time * 14 + g.x) * (r * 0.12);
-            const steps = 3;
-            const segW = (r * 2) / steps;
-            for (let i = 0; i < steps; i++) {
-              const xRight = cx + r - i * segW;
-              const xMid = xRight - segW * 0.5;
-              const xLeft = xRight - segW;
-              ctx.quadraticCurveTo(xMid, cy + r * 0.52 + waveShift, xLeft, cy + r * 0.85);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          }
-
-          // Eyes
-          const eyeOffsetX = r * 0.34;
-          const eyeY = cy - r * 0.18;
-          const eyeRad = r * 0.27;
-          const lookX = g.dir.x * (eyeRad * 0.38);
-          const lookY = g.dir.y * (eyeRad * 0.38);
-
-          if (g.frightened && !g.eaten) {
-            // Cute nervous frightened face
-            const faceColor = (state.frightenedTimer < 2.2 && Math.floor(state.time * 10) % 2 === 0) ? '#1e3a8a' : '#fef08a';
-            ctx.fillStyle = faceColor;
-            ctx.beginPath();
-            ctx.arc(cx - eyeOffsetX, eyeY, eyeRad * 0.55, 0, Math.PI * 2);
-            ctx.arc(cx + eyeOffsetX, eyeY, eyeRad * 0.55, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Wavy frightened mouth
-            ctx.strokeStyle = faceColor;
-            ctx.lineWidth = Math.max(1.4, ts * 0.06);
-            ctx.beginPath();
-            ctx.moveTo(cx - r * 0.45, cy + r * 0.32);
-            ctx.lineTo(cx - r * 0.22, cy + r * 0.18);
-            ctx.lineTo(cx, cy + r * 0.32);
-            ctx.lineTo(cx + r * 0.22, cy + r * 0.18);
-            ctx.lineTo(cx + r * 0.45, cy + r * 0.32);
-            ctx.stroke();
-          } else {
-            // Normal Expressive Eyes
-            [-1, 1].forEach(side => {
-              const ex = cx + side * eyeOffsetX;
-              ctx.beginPath();
-              ctx.arc(ex, eyeY, eyeRad, 0, Math.PI * 2);
-              ctx.fillStyle = '#ffffff';
-              ctx.fill();
-
-              ctx.beginPath();
-              ctx.arc(ex + lookX, eyeY + lookY, eyeRad * 0.52, 0, Math.PI * 2);
-              ctx.fillStyle = '#0f172a';
-              ctx.fill();
-            });
-          }
-        });
+        ctx.restore();
       }
 
       function drawFX() {
         const ts = tileSize;
 
-        // Candy sparkle particles
+        // Candy & potion sparkle particles
         state.particles.forEach(pt => {
           ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
           ctx.fillStyle = pt.color;
@@ -2110,31 +2003,58 @@
           ctx.restore();
         });
 
+        // Active Power Mode Banner at Top of Maze
+        if (state.mode === 'playing' && state.frightenedTimer > 0) {
+          const secs = state.frightenedTimer.toFixed(1);
+          const label = `🧪 妙藥生效！快反吃幽靈 (${secs}s)`;
+          ctx.save();
+          ctx.font = `700 ${Math.max(11, Math.floor(ts * 0.42))}px "Noto Sans TC", sans-serif`;
+          const textW = ctx.measureText(label).width;
+          const bw = textW + ts * 0.8;
+          const bh = ts * 0.88;
+          const bx = (GRID_SIZE * ts - bw) / 2;
+          const by = ts * 0.16;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.6;
+          drawRoundedRect(bx, by, bw, bh, bh / 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, GRID_SIZE * ts / 2, by + bh / 2);
+          ctx.restore();
+        }
+
         // Subtle prompt when waiting for player's first steering input
         if (state.mode === 'playing' && !state.hasMoved && state.pacman) {
           const px = (state.pacman.x + 0.5) * ts;
-          const py = (state.pacman.y - 0.85) * ts + Math.sin(state.time * 6) * 3;
+          const py = (state.pacman.y - 0.9) * ts + Math.sin(state.time * 6) * 3;
           const label = '按方向鍵 / 滑動開始移動';
           ctx.save();
           ctx.font = `700 ${Math.max(11, Math.floor(ts * 0.44))}px "Noto Sans TC", sans-serif`;
           const textW = ctx.measureText(label).width;
-          const boxW = textW + 18;
-          const boxH = Math.max(22, ts * 0.85);
-          drawRoundedRect(px - boxW / 2, py - boxH / 2, boxW, boxH, 999);
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-          ctx.fill();
-          ctx.lineWidth = 1.5;
+          const bw = textW + ts * 0.7;
+          const bh = ts * 0.88;
+          const bx = Math.max(ts * 0.4, Math.min(GRID_SIZE * ts - bw - ts * 0.4, px - bw / 2));
+          const by = py - bh / 2;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
           ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 1.5;
+          drawRoundedRect(bx, by, bw, bh, bh / 2);
+          ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#fef08a';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(label, px, py + 1);
+          ctx.fillText(label, bx + bw / 2, by + bh / 2);
           ctx.restore();
         }
       }
 
       function renderGame() {
+        if (!canvas || !ctx) return;
         const size = tileSize * GRID_SIZE;
         ctx.fillStyle = '#040712';
         ctx.fillRect(0, 0, size, size);
@@ -2232,7 +2152,7 @@
 
         // Pause toggle
         if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
-          if (!wordBankModal.classList.contains('hidden')) {
+          if (wordBankModal && !wordBankModal.classList.contains('hidden')) {
             closeWordBank();
             return;
           }
@@ -2257,85 +2177,89 @@
         }
       });
 
-      // Touch Swipe Gestures directly on Canvas
-      let touchStartX = 0;
-      let touchStartY = 0;
-
-      canvas.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 0) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-
-      canvas.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 0 || state.mode !== 'playing') return;
-        const dx = e.touches[0].clientX - touchStartX;
-        const dy = e.touches[0].clientY - touchStartY;
-        const threshold = 22;
-
-        if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
-          if (Math.abs(dx) > Math.abs(dy)) {
-            setDirectionInput(dx > 0 ? 'right' : 'left');
-          } else {
-            setDirectionInput(dy > 0 ? 'down' : 'up');
-          }
-          // Reset origin for fluid continuous swiping
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-        }
-      }, { passive: true });
-
-      // Mobile D-Pad Buttons (Mouse + Touch)
-      document.querySelectorAll('.dpad-btn').forEach(btn => {
-        const dir = btn.getAttribute('data-dir');
-        const trigger = (ev) => {
-          ev.preventDefault();
-          audio.ensureContext();
-          btn.classList.add('active');
-          setDirectionInput(dir);
-        };
-        const release = () => btn.classList.remove('active');
-
-        btn.addEventListener('touchstart', trigger, { passive: false });
-        btn.addEventListener('touchend', release);
-        btn.addEventListener('touchcancel', release);
-        btn.addEventListener('mousedown', trigger);
-        btn.addEventListener('mouseup', release);
-        btn.addEventListener('mouseleave', release);
-      });
-
       /* =======================================================
-         15. UI BUTTON LISTENERS
+         15. CANVAS TOUCH, D-PAD & UI BUTTON LISTENERS
          ======================================================= */
-      btnHintBulb.addEventListener('click', toggleWordHint);
-      btnContinueGame.addEventListener('click', continueFromWordModal);
+      function bindEventListeners() {
+        // Touch Swipe Gestures directly on Canvas
+        let touchStartX = 0;
+        let touchStartY = 0;
 
-      btnSpeakWord.addEventListener('click', () => {
-        if (state.activeWordObj) speakChinese(state.activeWordObj.word);
-      });
+        if (canvas) {
+          canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 0) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }, { passive: true });
 
-      btnSpeakSentence.addEventListener('click', () => {
-        if (state.activeWordObj) speakChinese(state.activeWordObj.sentence);
-      });
+          canvas.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 0 || state.mode !== 'playing') return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+            const threshold = 22;
 
-      btnWordBank.addEventListener('click', openWordBank);
-      btnCloseWordBank.addEventListener('click', closeWordBank);
-      wordBankModal.addEventListener('click', (e) => {
-        if (e.target === wordBankModal) closeWordBank();
-      });
+            if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
+              if (Math.abs(dx) > Math.abs(dy)) {
+                setDirectionInput(dx > 0 ? 'right' : 'left');
+              } else {
+                setDirectionInput(dy > 0 ? 'down' : 'up');
+              }
+              // Reset origin for fluid continuous swiping
+              touchStartX = e.touches[0].clientX;
+              touchStartY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+        }
 
-      btnPause.addEventListener('click', togglePause);
-      btnRestart.addEventListener('click', () => {
-        audio.ensureContext();
-        startNewGame();
-      });
+        // Mobile D-Pad Buttons (Mouse + Touch)
+        document.querySelectorAll('.dpad-btn').forEach(btn => {
+          const dir = btn.getAttribute('data-dir');
+          const trigger = (ev) => {
+            ev.preventDefault();
+            audio.ensureContext();
+            btn.classList.add('active');
+            setDirectionInput(dir);
+          };
+          const release = () => btn.classList.remove('active');
 
-      btnSound.addEventListener('click', () => {
-        audio.enabled = !audio.enabled;
-        iconSoundOn.classList.toggle('hidden', !audio.enabled);
-        iconSoundOff.classList.toggle('hidden', audio.enabled);
-        if (audio.enabled) audio.playBulbClick();
-      });
+          btn.addEventListener('touchstart', trigger, { passive: false });
+          btn.addEventListener('touchend', release);
+          btn.addEventListener('touchcancel', release);
+          btn.addEventListener('mousedown', trigger);
+          btn.addEventListener('mouseup', release);
+          btn.addEventListener('mouseleave', release);
+        });
+
+        btnHintBulb.addEventListener('click', toggleWordHint);
+        btnContinueGame.addEventListener('click', continueFromWordModal);
+
+        btnSpeakWord.addEventListener('click', () => {
+          if (state.activeWordObj) speakChinese(state.activeWordObj.word);
+        });
+
+        btnSpeakSentence.addEventListener('click', () => {
+          if (state.activeWordObj) speakChinese(state.activeWordObj.sentence);
+        });
+
+        btnWordBank.addEventListener('click', openWordBank);
+        btnCloseWordBank.addEventListener('click', closeWordBank);
+        wordBankModal.addEventListener('click', (e) => {
+          if (e.target === wordBankModal) closeWordBank();
+        });
+
+        btnPause.addEventListener('click', togglePause);
+        btnRestart.addEventListener('click', () => {
+          audio.ensureContext();
+          startNewGame();
+        });
+
+        btnSound.addEventListener('click', () => {
+          audio.enabled = !audio.enabled;
+          iconSoundOn.classList.toggle('hidden', !audio.enabled);
+          iconSoundOff.classList.toggle('hidden', audio.enabled);
+          if (audio.enabled) audio.playBulbClick();
+        });
+      }
 
       /* =======================================================
          16. BOOTSTRAP ON WINDOW LOAD
@@ -2345,7 +2269,10 @@
       let hasBooted = false;
       function bootGame() {
         if (hasBooted) return;
+        bindDOMElements();
+        if (!canvas || !ctx) return;
         hasBooted = true;
+        bindEventListeners();
         state.round = 1;
         state.roundTargetCount = computeRoundWordCount(VOCAB_LIST.length);
         state.roundClearedCount = 0;
